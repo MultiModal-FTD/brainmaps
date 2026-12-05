@@ -1,5 +1,127 @@
 
 
+# PATHWAY_SPATIAL_SIGNATURES
+def extract_pathway_signatures():
+    import argparse
+    import json
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pathway-maps", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    atlas = args.atlas
+    base = root / "transcriptomics"
+    out = base / f"atlas{atlas}" / "pathway_maps"
+    out.mkdir(parents=True, exist_ok=True)
+
+    x = pd.read_csv(
+        base / f"atlas{atlas}" / "all_genes.tsv.gz",
+        sep="\t"
+    ).set_index("region_id")
+
+    assert x.shape[0] == atlas
+    assert x.index.is_unique
+    assert x.columns.is_unique
+
+    sd = x.std(axis=0, ddof=0).replace(0, np.nan)
+    z = ((x - x.mean(axis=0)) / sd).dropna(
+        axis=1, how="all"
+    )
+
+    registry = []
+    maps = {}
+
+    sources = [
+        ("Reactome", "reactome_memberships.tsv.gz", "pathway_id"),
+        ("GO", "go_memberships.tsv.gz", "go_id")
+    ]
+
+    for source, filename, identifier in sources:
+        membership = pd.read_csv(
+            base / "pathways" / filename, sep="\t"
+        )
+
+        for term, group in membership.groupby(identifier):
+            genes = set(group.gene_symbol.dropna())
+            matched = sorted(genes.intersection(z.columns))
+            coverage = len(matched) / len(genes) if genes else 0
+            key = f"{source}:{term}"
+
+            accepted = len(matched) >= 10 and coverage >= 0.5
+            finite_regions = 0
+
+            if accepted:
+                subset = z[matched]
+                score = subset.mean(axis=1)
+                required = max(10, int(np.ceil(len(matched) * 0.8)))
+                score = score.where(
+                    subset.notna().sum(axis=1) >= required
+                )
+                finite_regions = int(score.notna().sum())
+                if finite_regions:
+                    maps[key] = score
+                else:
+                    accepted = False
+
+            registry.append({
+                "annotation": key,
+                "source": source,
+                "term_id": term,
+                "n_source_genes": len(genes),
+                "n_matched_genes": len(matched),
+                "gene_coverage": coverage,
+                "finite_regions": finite_regions,
+                "accepted": accepted,
+                "matched_genes": ";".join(matched)
+            })
+
+    result = pd.DataFrame(maps, index=x.index)
+    audit = pd.DataFrame(registry)
+
+    result.to_csv(
+        out / "pathway_expression_maps.tsv.gz", sep="\t"
+    )
+    audit.to_csv(
+        out / "pathway_registry.tsv.gz", sep="\t", index=False
+    )
+
+    report = {
+        "status": "PASS_PATHWAY_EXPRESSION_EXTRACTION",
+        "atlas": atlas,
+        "input_genes": x.shape[1],
+        "usable_genes": z.shape[1],
+        "candidate_pathways": len(audit),
+        "retained_pathways": result.shape[1],
+        "minimum_genes": 10,
+        "minimum_gene_set_coverage": 0.5,
+        "minimum_regional_gene_coverage": 0.8,
+        "method": "Mean spatially standardized gene expression",
+        "retained_by_source": audit.loc[
+            audit.accepted
+        ].groupby("source").size().to_dict()
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _pathway_sys
+    if "--pathway-maps" in _pathway_sys.argv:
+        extract_pathway_signatures()
+        raise SystemExit(0)
+
+
+
+
 def extract_pathway_definitions(root):
     from pathlib import Path
     import pandas as pd
