@@ -275,7 +275,7 @@ def extract_zhang():
 
             active_lookup = (
                 lookup7 if re.search(
-                    rf"{n}_7Net",f.name
+                    rf"{n}_7(?:Net|_)",f.name
                 ) else lookup
             )
             # HISTORICAL_SCHAEFER_ALIASES
@@ -400,6 +400,15 @@ def extract_zhang():
                 "status":"FAILED",
                 "error":repr(e)
             })
+
+    # Preserve diagnostics even when extraction fails.
+    pd.DataFrame(inventory).to_csv(
+        out / "source_inventory.tsv",
+        sep="\t", index=False
+    )
+
+    if not maps:
+        print(pd.DataFrame(inventory).to_string(index=False))
 
     assert maps, "No aggregate cellular maps extracted"
 
