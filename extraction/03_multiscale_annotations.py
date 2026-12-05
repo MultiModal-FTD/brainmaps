@@ -1,5 +1,140 @@
 
 
+# DEVELOPMENTAL_MRI_EXTRACTION
+def extract_developmental_mri():
+    import argparse
+    import json
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--developmental-mri", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    source = (
+        root / "sources/developmental_mri/CTdev"
+        / "data_rutherford/ct_predicted_df_assource.csv"
+    )
+
+    out = root / "multiscale/developmental_mri_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    x = pd.read_csv(source)
+    regions = [
+        c for c in x.columns
+        if c.endswith("_thickness")
+        and c.startswith(("lh_", "rh_"))
+    ]
+
+    assert len(regions) == 148
+    assert len(set(regions)) == 148
+
+    x.to_csv(
+        out / "normative_trajectories.tsv.gz",
+        sep="\t", index=False
+    )
+
+    median = x[np.isclose(x.cent, 0.5)].copy()
+    assert len(median) > 0
+
+    records = []
+
+    for sex, g in median.groupby("sex"):
+        g = g.sort_values("tp")
+        age = g.tp.to_numpy(float)
+
+        assert np.all(np.diff(age) > 0)
+
+        for region in regions:
+            y = g[region].to_numpy(float)
+            assert np.isfinite(y).all()
+
+            rate = np.gradient(y, age)
+            curvature = np.gradient(rate, age)
+
+            r = {
+                "region": region,
+                "sex": sex,
+                "minimum_age": float(age.min()),
+                "maximum_age": float(age.max()),
+                "maximum_observed_thickness": float(y.max()),
+                "age_maximum_observed_thickness": float(
+                    age[np.argmax(y)]
+                ),
+                "maximum_at_boundary": bool(
+                    np.argmax(y) in (0, len(y)-1)
+                ),
+                "maximum_thinning_rate": float(rate.min()),
+                "age_maximum_thinning": float(
+                    age[np.argmin(rate)]
+                ),
+            }
+
+            for a in [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80]:
+                if age.min() <= a <= age.max():
+                    r[f"thickness_age{a}"] = np.interp(a, age, y)
+                    r[f"rate_age{a}"] = np.interp(a, age, rate)
+                    r[f"curvature_age{a}"] = np.interp(
+                        a, age, curvature
+                    )
+
+            for lo, hi in [
+                (5,10), (10,15), (15,20),
+                (20,30), (30,50), (50,70), (5,30)
+            ]:
+                if age.min() <= lo < hi <= age.max():
+                    delta = (
+                        np.interp(hi, age, y)
+                        - np.interp(lo, age, y)
+                    )
+                    r[f"change_{lo}_{hi}"] = delta
+                    r[f"annual_rate_{lo}_{hi}"] = delta/(hi-lo)
+
+            records.append(r)
+
+    features = pd.DataFrame(records)
+
+    features.to_csv(
+        out / "developmental_features.tsv",
+        sep="\t", index=False
+    )
+
+    qc = {
+        "status": "PASS_NATIVE_DEVELOPMENTAL_MRI_EXTRACTION",
+        "source": str(source),
+        "native_atlas": "Destrieux",
+        "n_regions": len(regions),
+        "n_trajectory_rows": len(x),
+        "sexes": sorted(median.sex.unique().tolist()),
+        "age_range": [
+            float(median.tp.min()),
+            float(median.tp.max())
+        ],
+        "n_feature_rows": len(features),
+        "n_columns": len(features.columns),
+        "centile_for_derivation": 0.5,
+        "extrapolation": False,
+        "spatial_harmonization": "pending"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+
+    print(json.dumps(qc, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--developmental-mri" in sys.argv:
+        extract_developmental_mri()
+        raise SystemExit(0)
+
+
+
 # BIGBRAIN_HISTOLOGY_EXTRACTION
 def extract_bigbrain():
     import argparse
