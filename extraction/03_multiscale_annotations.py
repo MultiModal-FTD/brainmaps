@@ -43,6 +43,10 @@ def extract_volumetric_annotations(root, atlas, atlas_image, cache):
         try:
             img = nib.load(str(f))
 
+            # SINGLETON_DIMENSION_COMPAT
+            if len(img.shape) == 4 and img.shape[-1] == 1:
+                import nibabel as _nib
+                img = _nib.squeeze_image(img)
             if len(img.shape) != 3:
                 raise ValueError("Not a scalar 3D annotation")
 
