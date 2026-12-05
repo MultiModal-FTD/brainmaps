@@ -77,9 +77,38 @@ for cortical_n in (100, 400):
         right = float(np.mean(x > 0))
         midline = float(np.mean(x == 0))
 
-        if left >= 0.95:
+        nonmidline = left + right
+        if nonmidline == 0:
+            raise RuntimeError(f"No lateral voxels: {name}, {region_id}")
+
+        if region_id <= cortical_n:
+            hemisphere = meta.set_index("id").loc[
+                region_id, "hemisphere"
+            ]
+
+            if hemisphere not in ("L", "R"):
+                raise RuntimeError(
+                    f"Invalid cortical hemisphere: {region_id}"
+                )
+
+            purity = (
+                left if hemisphere == "L" else right
+            ) / nonmidline
+
+            if purity <= 0.5:
+                raise RuntimeError(
+                    f"Hemisphere conflict: {name}, {region_id}"
+                )
+
+            if purity < 0.95:
+                print(
+                    f"QC_WARNING: {name}, region {region_id}, "
+                    f"hemisphere={hemisphere}, purity={purity:.4f}"
+                )
+
+        elif left / nonmidline >= 0.95:
             hemisphere = "L"
-        elif right >= 0.95:
+        elif right / nonmidline >= 0.95:
             hemisphere = "R"
         else:
             raise RuntimeError(
