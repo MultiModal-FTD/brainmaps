@@ -1,5 +1,144 @@
 #!/usr/bin/env python3
 
+
+# ============================================================
+# Allen Brain Cell Atlas: public metadata acquisition
+# ============================================================
+
+def acquire_allen_metadata(destination):
+    import json
+    import urllib.request
+    import urllib.parse
+    import xml.etree.ElementTree as ET
+    from pathlib import Path
+
+    root = Path(destination)
+    root.mkdir(parents=True, exist_ok=True)
+
+    base = "https://allen-brain-cell-atlas.s3.amazonaws.com"
+
+    prefixes = [
+        "metadata/WHB-10Xv3/20241115/",
+        "metadata/WHB-taxonomy/20240330/"
+    ]
+
+    ns = {
+        "s": "http://s3.amazonaws.com/doc/2006-03-01/"
+    }
+
+    registry = []
+
+    for prefix in prefixes:
+
+        token = None
+        found = 0
+
+        while True:
+
+            params = {
+                "list-type": "2",
+                "prefix": prefix
+            }
+
+            if token:
+                params["continuation-token"] = token
+
+            url = base + "/?" + urllib.parse.urlencode(params)
+
+            with urllib.request.urlopen(url, timeout=120) as r:
+                tree = ET.fromstring(r.read())
+
+            for obj in tree.findall("s:Contents", ns):
+
+                key = obj.findtext("s:Key", namespaces=ns)
+                size = int(obj.findtext("s:Size", namespaces=ns))
+
+                if key.endswith("/") or size == 0:
+                    continue
+
+                found += 1
+
+                target = root / key
+                target.parent.mkdir(parents=True, exist_ok=True)
+
+                source_url = (
+                    base + "/" + urllib.parse.quote(key)
+                )
+
+                if target.exists() and target.stat().st_size == size:
+
+                    print("CACHED:", key, flush=True)
+
+                else:
+
+                    print("DOWNLOADING:", key, size, flush=True)
+
+                    tmp = target.with_suffix(
+                        target.suffix + ".part"
+                    )
+
+                    urllib.request.urlretrieve(source_url, tmp)
+
+                    assert tmp.stat().st_size == size
+
+                    tmp.replace(target)
+
+                registry.append({
+                    "source": "Allen Brain Cell Atlas",
+                    "release_prefix": prefix,
+                    "source_url": source_url,
+                    "relative_path": key,
+                    "size_bytes": size,
+                    "status": "downloaded"
+                })
+
+                (root / "acquisition_registry.json").write_text(
+                    json.dumps(registry, indent=2)
+                )
+
+            token = tree.findtext(
+                "s:NextContinuationToken",
+                namespaces=ns
+            )
+
+            if not token:
+                break
+
+        if found == 0:
+            raise RuntimeError(
+                f"No metadata found for {prefix}"
+            )
+
+    print("FILES:", len(registry))
+    print("BYTES:", sum(r["size_bytes"] for r in registry))
+    print("PASS_ALLEN_METADATA_ACQUISITION")
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--acquire-allen" in sys.argv:
+
+        import argparse
+
+        ap = argparse.ArgumentParser()
+
+        ap.add_argument(
+            "--acquire-allen", action="store_true"
+        )
+
+        ap.add_argument(
+            "--destination", required=True
+        )
+
+        args = ap.parse_args()
+
+        acquire_allen_metadata(args.destination)
+
+        sys.exit(0)
+
+
+
 import argparse
 import json
 import subprocess
