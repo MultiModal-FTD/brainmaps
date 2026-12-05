@@ -1,5 +1,111 @@
 
 
+# DIRECT_METHYLATION_EXTRACTION
+def extract_methylation():
+    import argparse
+    import json
+    import hashlib
+    from pathlib import Path
+    import pandas as pd
+    import pyBigWig
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--methylation",action="store_true")
+    ap.add_argument("--root",required=True)
+    args = ap.parse_args()
+
+    root = Path(args.root)
+    source = root/"sources/epigenomics"
+    out = root/"cellular_molecular/methylation_native"
+    out.mkdir(parents=True,exist_ok=True)
+
+    files = sorted(
+        p for family in ["methylation","hydroxymethylation"]
+        for p in (source/family).rglob("*")
+        if p.suffix.lower() in [".bw",".bigwig"]
+    )
+
+    assert files,"No methylation tracks"
+
+    registry = []
+    summaries = []
+
+    for f in files:
+        rel = str(f.relative_to(source))
+        digest = hashlib.sha256()
+
+        with f.open("rb") as stream:
+            for chunk in iter(lambda:stream.read(2**20),b""):
+                digest.update(chunk)
+
+        bw = pyBigWig.open(str(f))
+        assert bw.isBigWig(),rel
+
+        header = bw.header()
+        measurement = (
+            "5hmC" if "hydroxymethylation" in rel
+            else "bisulfite_detected_methylation"
+        )
+
+        registry.append({
+            "source_file":rel,
+            "measurement":measurement,
+            "bytes":f.stat().st_size,
+            "sha256":digest.hexdigest(),
+            "min_signal":header["minVal"],
+            "max_signal":header["maxVal"],
+            "covered_bases":header["nBasesCovered"]
+        })
+
+        for chrom,length in bw.chroms().items():
+            summaries.append({
+                "source_file":rel,
+                "measurement":measurement,
+                "chromosome":chrom,
+                "chromosome_length":length,
+                "mean_signal":bw.stats(
+                    chrom,0,length,type="mean",exact=True
+                )[0],
+                "coverage":bw.stats(
+                    chrom,0,length,type="coverage",exact=True
+                )[0]
+            })
+
+        bw.close()
+        print("PASS:",rel,flush=True)
+
+    pd.DataFrame(registry).to_csv(
+        out/"source_registry.tsv",sep="\t",index=False
+    )
+
+    pd.DataFrame(summaries).to_csv(
+        out/"chromosome_signal_summary.tsv",
+        sep="\t",index=False
+    )
+
+    qc = {
+        "status":"PASS_NATIVE_METHYLATION_TRACK_EXTRACTION",
+        "n_tracks":len(registry),
+        "spatial_status":"NATIVE_TISSUE_ANATOMY",
+        "cross_assay_comparability":"not established",
+        "schaefer_projection":False
+    }
+
+    (out/"extraction_qc.json").write_text(
+        json.dumps(qc,indent=2)
+    )
+
+    print(json.dumps(qc,indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--methylation" in sys.argv:
+        extract_methylation()
+        raise SystemExit(0)
+
+
+
 # ATAC_NATIVE_EXTRACTION
 def extract_atac():
     import argparse
