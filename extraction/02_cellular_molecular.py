@@ -1,5 +1,168 @@
 
 
+# ATAC_NATIVE_EXTRACTION
+def extract_atac():
+    import argparse
+    import json
+    import re
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--atac", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+
+    source = (
+        root / "sources/epigenomics/geo/GSE96614"
+        / "GSE96614_flow_sorted_brain.ATAC-seq_counts.txt.gz"
+    )
+
+    out = root / "cellular_molecular/atac_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    with source.open("rb") as f:
+        compression = "gzip" if f.read(2)==b"\x1f\x8b" else None
+
+    x = pd.read_csv(
+        source, sep="\t", compression=compression
+    )
+
+    coordinates = ["seqnames", "start", "end"]
+    assert set(coordinates).issubset(x.columns)
+
+    samples = [c for c in x.columns if c not in coordinates]
+
+    metadata = []
+
+    for sample in samples:
+        m = re.fullmatch(
+            r"(\d+)-([^-]+)-(pos|neg)\.rep(\d+)",
+            sample
+        )
+        assert m, sample
+
+        donor, region, status, replicate = m.groups()
+
+        metadata.append({
+            "sample": sample,
+            "donor": donor,
+            "region": region,
+            "NeuN": status,
+            "replicate": int(replicate)
+        })
+
+    meta = pd.DataFrame(metadata)
+
+    counts = x[samples].apply(pd.to_numeric, errors="raise")
+    assert np.isfinite(counts.to_numpy()).all()
+    assert (counts >= 0).all().all()
+
+    library = counts.sum(axis=0)
+    assert (library > 0).all()
+
+    cpm = counts.div(library, axis=1)*1e6
+    logcpm = np.log2(cpm+1)
+
+    meta["total_peak_counts"] = meta["sample"].map(library)
+    meta["detected_peaks"] = meta["sample"].map(
+        (counts > 0).sum(axis=0)
+    )
+
+    donor_profiles = {}
+
+    for keys, g in meta.groupby(["region","NeuN","donor"]):
+        donor_profiles[keys] = logcpm[g["sample"]].mean(axis=1)
+
+    donor_profiles = pd.DataFrame(donor_profiles)
+    donor_profiles.columns = pd.MultiIndex.from_tuples(
+        donor_profiles.columns,
+        names=["region","NeuN","donor"]
+    )
+
+    regional = {}
+    registry = []
+
+    for keys, g in meta.groupby(["region","NeuN"]):
+        region, status = keys
+
+        cols = [
+            c for c in donor_profiles.columns
+            if c[:2] == keys
+        ]
+
+        label = f"{region}__NeuN_{status}"
+
+        regional[label] = donor_profiles[cols].mean(axis=1)
+
+        registry.append({
+            "annotation": label,
+            "region": region,
+            "NeuN": status,
+            "n_donors": g.donor.nunique(),
+            "n_samples": len(g),
+            "measurement": "ATAC-seq log2(CPM+1)",
+            "aggregation": "donor-equal mean"
+        })
+
+    regional = pd.DataFrame(regional)
+
+    pd.concat([x[coordinates],counts],axis=1).to_csv(
+        out/"peak_counts.tsv.gz",sep="\t",index=False
+    )
+
+    pd.concat([x[coordinates],regional],axis=1).to_csv(
+        out/"regional_peak_accessibility.tsv.gz",
+        sep="\t",index=False
+    )
+
+    donor_profiles.columns = [
+        "__".join(c) for c in donor_profiles.columns
+    ]
+
+    pd.concat([x[coordinates],donor_profiles],axis=1).to_csv(
+        out/"donor_peak_accessibility.tsv.gz",
+        sep="\t",index=False
+    )
+
+    meta.to_csv(
+        out/"sample_metadata.tsv",sep="\t",index=False
+    )
+
+    pd.DataFrame(registry).to_csv(
+        out/"annotation_registry.tsv",sep="\t",index=False
+    )
+
+    qc = {
+        "status": "PASS_ATAC_NATIVE_EXTRACTION",
+        "source": "GSE96614",
+        "n_peaks": len(x),
+        "n_samples": len(samples),
+        "n_donors": meta.donor.nunique(),
+        "regions": sorted(meta.region.unique().tolist()),
+        "regional_celltype_profiles": len(regional.columns),
+        "spatial_status": "NATIVE_TISSUE_ANATOMY",
+        "schaefer_projection": False
+    }
+
+    (out/"extraction_qc.json").write_text(
+        json.dumps(qc,indent=2)
+    )
+
+    print(json.dumps(qc,indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--atac" in sys.argv:
+        extract_atac()
+        raise SystemExit(0)
+
+
+
 # ROADMAP_EPIGENOMIC_EXTRACTION
 def extract_roadmap():
     import argparse
