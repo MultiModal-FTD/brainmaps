@@ -1,5 +1,132 @@
 
 
+# HPA_NATIVE_PROTEIN_EXTRACTION
+def extract_hpa_protein():
+    import argparse
+    import json
+    from pathlib import Path
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hpa-protein", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    source = root / "sources/protein"
+    out = root / "cellular_molecular/hpa_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    files = sorted(source.rglob("normal_tissue.tsv"))
+
+    if not files:
+        files = sorted(source.rglob("normal_tissue.tsv.zip"))
+
+    if len(files) != 1:
+        raise RuntimeError(
+            f"Expected one HPA source, found {files}"
+        )
+
+    x = pd.read_csv(
+        files[0],
+        sep="\t",
+        low_memory=False
+    )
+
+    required = {
+        "Gene", "Gene name", "Tissue",
+        "Cell type", "Level", "Reliability"
+    }
+
+    if not required.issubset(x.columns):
+        raise RuntimeError(
+            f"Unexpected HPA schema: {x.columns.tolist()}"
+        )
+
+    brain = x.Tissue.astype(str).str.contains(
+        r"cortex|cerebellum|hippocamp|"
+        r"caudate|putamen|brain|thalam|"
+        r"amygdal|spinal cord|hypothalam|"
+        r"pons|medulla|midbrain|pallidum",
+        case=False,
+        regex=True,
+        na=False
+    )
+
+    x = x.loc[brain].copy()
+
+    if x.empty:
+        raise RuntimeError("No nervous-system tissue records")
+
+    x.to_csv(
+        out / "all_neural_protein_measurements.tsv.gz",
+        sep="\t", index=False
+    )
+
+    reliable = x[
+        x.Reliability.astype(str).str.lower().isin(
+            ["enhanced", "supported"]
+        )
+    ].copy()
+
+    reliable.to_csv(
+        out / "high_confidence_measurements.tsv.gz",
+        sep="\t", index=False
+    )
+
+    levels = {
+        "Not detected": 0,
+        "Low": 1,
+        "Medium": 2,
+        "High": 3
+    }
+
+    reliable["ordinal_level"] = reliable.Level.map(levels)
+
+    profiles = reliable.pivot_table(
+        index=["Tissue", "Cell type"],
+        columns="Gene",
+        values="ordinal_level",
+        aggfunc="median"
+    )
+
+    profiles.to_csv(
+        out / "native_protein_profiles.tsv.gz",
+        sep="\t"
+    )
+
+    report = {
+        "status": "PASS_HPA_NATIVE_EXTRACTION",
+        "source": str(files[0]),
+        "neural_records": len(x),
+        "high_confidence_records": len(reliable),
+        "genes": int(x.Gene.nunique()),
+        "high_confidence_genes": int(
+            reliable.Gene.nunique()
+        ),
+        "tissues": sorted(x.Tissue.unique().tolist()),
+        "profile_shape": list(profiles.shape),
+        "measurement": "ordinal immunohistochemistry",
+        "spatial_status": "NATIVE_ANATOMY",
+        "missing_values": "preserved"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _hpa_sys
+    if "--hpa-protein" in _hpa_sys.argv:
+        extract_hpa_protein()
+        raise SystemExit(0)
+
+
+
+
 # ALLEN_HIERARCHICAL_PROFILES
 def extract_allen_hierarchy():
     import argparse
