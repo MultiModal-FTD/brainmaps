@@ -1,5 +1,179 @@
 
 
+# BRAINSPAN_CATEGORY_SIGNATURES
+def extract_developmental_signatures():
+    import argparse
+    import json
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--developmental-signatures", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--catalogue", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    source = root / "transcriptomics/brainspan_native"
+    out = source / "category_signatures"
+    out.mkdir(parents=True, exist_ok=True)
+
+    x = pd.read_csv(
+        source / "approved_gene_features.tsv.gz",
+        sep="\t"
+    )
+
+    catalogue = pd.read_csv(
+        Path(args.catalogue) / "approved_annotations.tsv",
+        sep="\t"
+    )
+
+    gene_col = next(
+        (c for c in ["gene_symbol", "gene", "symbol"]
+         if c in x.columns),
+        None
+    )
+
+    region_col = next(
+        (c for c in ["structure_acronym", "structure", "region"]
+         if c in x.columns),
+        None
+    )
+
+    if gene_col is None or region_col is None:
+        raise RuntimeError(
+            f"Unrecognized BrainSpan schema: {x.columns.tolist()}"
+        )
+
+    catalogue = catalogue[
+        catalogue.worksheet.str.startswith("gene_")
+    ].copy()
+
+    excluded = (
+        "count", "donor", "sample", "row_num",
+        "gene_id", "structure_id", "entrez",
+        "n_age", "coverage", "n_valid"
+    )
+
+    features = [
+        c for c in x.select_dtypes(include="number").columns
+        if not any(k in c.lower() for k in excluded)
+    ]
+
+    if not features:
+        raise RuntimeError("No numeric developmental features")
+
+    records = []
+    registry = []
+
+    for category, group in catalogue.groupby("worksheet"):
+
+        genes = set(
+            group["Annotation label"].dropna().astype(str)
+        )
+
+        for feature in features:
+
+            m = x.pivot_table(
+                index=region_col,
+                columns=gene_col,
+                values=feature,
+                aggfunc="median"
+            )
+
+            matched = sorted(genes.intersection(m.columns))
+
+            if len(matched) < 3:
+                continue
+
+            m = m[matched]
+            sd = m.std(axis=0, ddof=0)
+            m = m.loc[:, sd.gt(0)]
+
+            if m.shape[1] < 3:
+                continue
+
+            z = (m - m.mean()) / m.std(ddof=0)
+
+            coverage = z.notna().sum(axis=1)
+            minimum = max(3, int(np.ceil(0.8 * z.shape[1])))
+
+            score = z.mean(axis=1).where(
+                coverage >= minimum
+            )
+
+            label = f"{category}::{feature}"
+
+            for region, value in score.items():
+                records.append({
+                    "region": region,
+                    "annotation": label,
+                    "value": value,
+                    "n_genes": int(coverage.loc[region])
+                })
+
+            registry.append({
+                "annotation": label,
+                "category": category,
+                "feature": feature,
+                "requested_genes": len(genes),
+                "usable_genes": z.shape[1],
+                "finite_regions": int(score.notna().sum()),
+                "genes": ";".join(z.columns)
+            })
+
+    if not records:
+        raise RuntimeError("No developmental signatures generated")
+
+    result = pd.DataFrame(records)
+
+    result.to_csv(
+        out / "developmental_signatures_long.tsv.gz",
+        sep="\t", index=False
+    )
+
+    result.pivot(
+        index="region",
+        columns="annotation",
+        values="value"
+    ).to_csv(
+        out / "developmental_signatures.tsv",
+        sep="\t"
+    )
+
+    pd.DataFrame(registry).to_csv(
+        out / "signature_registry.tsv",
+        sep="\t", index=False
+    )
+
+    report = {
+        "status": "PASS_DEVELOPMENTAL_SIGNATURES",
+        "annotations": len(registry),
+        "regions": int(result.region.nunique()),
+        "features": features,
+        "spatial_status": "NATIVE_BRAINSPAN_ANATOMY",
+        "interpretation": "unsigned standardized feature composites",
+        "minimum_genes": 3,
+        "regional_gene_coverage_threshold": 0.8
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _dev_sys
+    if "--developmental-signatures" in _dev_sys.argv:
+        extract_developmental_signatures()
+        raise SystemExit(0)
+
+
+
+
 # APPROVED_GENE_CATEGORY_SIGNATURES
 def extract_gene_category_signatures():
     import argparse
