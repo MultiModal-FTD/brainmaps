@@ -1,6 +1,251 @@
 """Spatial harmonization and quality control."""
 
 
+# DEVELOPMENTAL_MRI_HARMONIZATION
+def harmonize_developmental_mri():
+    import argparse
+    import json
+    import re
+    from pathlib import Path
+    import nibabel as nib
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--developmental-harmonization", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, choices=[116,416], required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas - 16
+
+    source = root / "sources/developmental_mri/CTdev"
+    native = root / "multiscale/developmental_mri_native"
+    out = root / f"multiscale/atlas{args.atlas}_developmental_mri"
+    out.mkdir(parents=True, exist_ok=True)
+
+    x = pd.read_csv(
+        native / "normative_trajectories.tsv.gz",
+        sep="\t"
+    )
+
+    regions = [
+        c for c in x.columns
+        if c.endswith("_thickness")
+        and c.startswith(("lh_", "rh_"))
+    ]
+
+    def norm(v):
+        return re.sub(
+            r"[^a-z0-9]", "",
+            v.lower().replace("&", "and")
+        )
+
+    lookup = {norm(c): c for c in regions}
+    assert len(lookup) == 148
+
+    hist = pd.read_csv(
+        root / "sources/schaefer_reference/historical"
+        / f"atlas{args.atlas}_historical_lookup.tsv",
+        sep="\t"
+    )
+
+    target = {
+        norm(r.target_label): int(r.target_id)
+        for r in hist.itertuples(index=False)
+    }
+
+    weights = np.zeros((n, len(regions)))
+    coverage = np.zeros(n)
+    records = []
+    seen = set()
+
+    for hemi, prefix in [("L","lh"), ("R","rh")]:
+        d = nib.load(
+            source / "templates"
+            / f"destrieux.fsa.10k.{hemi}.label.gii"
+        )
+
+        dl = np.asarray(d.agg_data())
+        names = d.labeltable.get_labels_as_dict()
+
+        sp = (
+            Path.home() / "nnt-data/atl-schaefer2018/fsaverage5"
+            / f"atl-Schaefer2018_space-fsaverage5_hemi-{hemi}_desc-{n}Parcels17Networks_deterministic.annot"
+        )
+
+        sl, _, sn = nib.freesurfer.read_annot(sp)
+
+        assert len(dl) == len(sl) == 10242
+
+        for i, name in enumerate(sn):
+            name = name.decode()
+            key = norm(name)
+
+            if key not in target:
+                assert not any(sl == i) or key in {
+                    "unknown", "medialwall", "background",
+                    "backgroundfreesurferdefinedmedialwall"
+                }, name
+                continue
+
+            node = target[key]
+            assert node not in seen
+            seen.add(node)
+
+            mask = sl == i
+            total = int(mask.sum())
+            assert total > 0
+
+            for code, label in names.items():
+                if code == 0:
+                    continue
+
+                col = lookup[
+                    norm(f"{prefix}_{label}_thickness")
+                ]
+
+                count = int((mask & (dl == code)).sum())
+
+                if count:
+                    weights[node-1, regions.index(col)] = count
+
+                    records.append({
+                        "node_index": node,
+                        "source_region": col,
+                        "shared_vertices": count,
+                        "target_vertices": total,
+                        "target_fraction": count/total
+                    })
+
+            coverage[node-1] = weights[node-1].sum()/total
+
+    assert seen == set(range(1,n+1))
+    assert np.all(coverage >= 0.8), coverage.min()
+
+    weights /= weights.sum(axis=1, keepdims=True)
+
+    pd.DataFrame(records).to_csv(
+        out / "surface_crosswalk.tsv",
+        sep="\t", index=False
+    )
+
+    matrix = pd.DataFrame(
+        index=pd.Index(
+            range(1,args.atlas+1),
+            name="node_index"
+        )
+    )
+
+    trajectories = []
+
+    for sex, g in x[np.isclose(x.cent,0.5)].groupby("sex"):
+        g = g.sort_values("tp")
+        age = g.tp.to_numpy(float)
+        assert np.all(np.diff(age)>0)
+
+        values = g[regions].to_numpy(float)
+        assert np.isfinite(values).all()
+
+        y = values @ weights.T
+        rate = np.gradient(y, age, axis=0)
+
+        for j, a in enumerate(age):
+            trajectories.append(
+                pd.DataFrame({
+                    "sex": sex,
+                    "age": a,
+                    "node_index": np.arange(1,n+1),
+                    "thickness": y[j],
+                    "annual_rate": rate[j]
+                })
+            )
+
+        def add(name, values):
+            matrix[f"{sex}__{name}"] = np.r_[
+                values, np.full(16,np.nan)
+            ]
+
+        for a in [5,10,15,20,25,30,40,50,60,70,80,90]:
+            if age.min() <= a <= age.max():
+                add(
+                    f"thickness_age{a}",
+                    np.array([
+                        np.interp(a,age,y[:,j])
+                        for j in range(n)
+                    ])
+                )
+
+                add(
+                    f"thinning_rate_age{a}",
+                    np.array([
+                        -np.interp(a,age,rate[:,j])
+                        for j in range(n)
+                    ])
+                )
+
+        peak = np.argmax(y,axis=0)
+        peak_age = age[peak].astype(float)
+        boundary = (peak==0)|(peak==len(age)-1)
+
+        add("maximum_observed_thickness", y.max(axis=0))
+        add("age_maximum_observed_thickness", peak_age)
+
+        peak_age[boundary] = np.nan
+        add("interior_peak_thickness_age", peak_age)
+
+        add("maximum_thinning_rate", -rate.min(axis=0))
+        add("age_maximum_thinning", age[np.argmin(rate,axis=0)])
+
+        for lo,hi in [(5,10),(10,15),(15,20),(20,30),(5,30)]:
+            if age.min() <= lo < hi <= age.max():
+                delta = np.array([
+                    np.interp(hi,age,y[:,j])
+                    - np.interp(lo,age,y[:,j])
+                    for j in range(n)
+                ])
+
+                add(f"annual_thickness_change_{lo}_{hi}",delta/(hi-lo))
+
+    matrix = matrix.dropna(axis=1,how="all")
+
+    matrix.to_csv(out/"annotations.tsv",sep="\t")
+
+    pd.concat(trajectories,ignore_index=True).to_csv(
+        out/"harmonized_trajectories.tsv.gz",
+        sep="\t",index=False
+    )
+
+    pd.DataFrame({
+        "node_index": range(1,n+1),
+        "destrieux_vertex_coverage": coverage
+    }).to_csv(out/"regional_coverage.tsv",sep="\t",index=False)
+
+    qc = {
+        "status": "PASS_DEVELOPMENTAL_HARMONIZATION",
+        "atlas": args.atlas,
+        "annotations": matrix.shape[1],
+        "minimum_vertex_coverage": float(coverage.min()),
+        "mean_vertex_coverage": float(coverage.mean()),
+        "method": "fsaverage5 vertex-overlap weighted trajectories",
+        "age_range": [5,90],
+        "subcortical_imputation": False,
+        "boundary_peak_ages_excluded": True
+    }
+
+    (out/"extraction_qc.json").write_text(json.dumps(qc,indent=2))
+    print(json.dumps(qc,indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--developmental-harmonization" in sys.argv:
+        harmonize_developmental_mri()
+        raise SystemExit(0)
+
+
+
 # EXTRACTION_FREEZE_V1
 def extraction_freeze_v1():
     import argparse
