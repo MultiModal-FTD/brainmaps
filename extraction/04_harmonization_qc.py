@@ -43,7 +43,7 @@ def extraction_freeze_v1():
             if not path.is_file():
                 raise FileNotFoundError(str(path))
 
-            x = pd.read_csv(path, sep="\\t", index_col=0)
+            x = pd.read_csv(path, sep="\t", index_col=0)
             x.index = pd.to_numeric(x.index, errors="raise")
             assert x.index.is_unique
             assert set(x.index).issubset(set(index))
@@ -95,22 +95,22 @@ def extraction_freeze_v1():
 
     result.to_csv(
         out / "biological_annotations.tsv.gz",
-        sep="\\t", compression="gzip"
+        sep="\t", compression="gzip"
     )
 
     pd.DataFrame(registry).to_csv(
         out / "annotation_dictionary.tsv",
-        sep="\\t", index=False
+        sep="\t", index=False
     )
 
     pd.DataFrame(inventory).to_csv(
         out / "source_inventory.tsv",
-        sep="\\t", index=False
+        sep="\t", index=False
     )
 
     result.notna().sum(axis=1).rename(
         "available_annotations"
-    ).to_csv(out / "regional_coverage.tsv", sep="\\t")
+    ).to_csv(out / "regional_coverage.tsv", sep="\t")
 
     report = {
         "status": "PASS_EXTRACTION_FREEZE_V1_PROVISIONAL",
