@@ -273,36 +273,38 @@ def extract_zhang():
         try:
             x = pd.read_csv(f)
 
-            active_lookup = (
-                lookup7 if re.search(
-                    rf"{n}_7(?:Net|_)",f.name
-                ) else lookup
-            )
-            # HISTORICAL_SCHAEFER_ALIASES
-            historical = pd.read_csv(
-                root / "sources/schaefer_reference/historical"
-                / f"atlas{args.atlas}_historical_lookup.tsv",
-                sep="\t"
-            )
-            
-            assert len(historical) == n
-            assert historical.historical_key.is_unique
-            assert historical.target_id.is_unique
-            assert historical.historical_overlap.min() == 1
-            assert historical.target_overlap.min() == 1
-            
-            active_lookup = dict(active_lookup)
-            
-            for row in historical.itertuples(index=False):
-                key = norm(row.historical_label)
-                target = int(row.target_id)
-            
-                if key in active_lookup:
-                    assert active_lookup[key] == target, (
-                        key, active_lookup[key], target
-                    )
-                else:
-                    active_lookup[key] = target
+            # ZHANG_SOURCE_SPECIFIC_ATLAS_LOOKUP
+            is7 = bool(re.search(
+                rf"{n}_7(?:Net|_)", f.name
+            ))
+
+            if "labels" in f.name.lower():
+                continue
+
+            # Lake 7N and 17N aggregate measurements
+            # were empirically verified to be identical.
+            if "/Lake/" in rel and is7:
+                continue
+
+            if is7:
+                active_lookup = lookup7
+            else:
+                historical = pd.read_csv(
+                    root / "sources/schaefer_reference/historical"
+                    / f"atlas{args.atlas}_historical_lookup.tsv",
+                    sep="\t"
+                )
+
+                assert len(historical) == n
+                assert historical.historical_key.is_unique
+                assert historical.target_id.is_unique
+                assert historical.historical_overlap.min() == 1
+                assert historical.target_overlap.min() == 1
+
+                active_lookup = {
+                    norm(row.historical_label): int(row.target_id)
+                    for row in historical.itertuples(index=False)
+                }
 
             parcel_cols = [
                 c for c in x.columns
