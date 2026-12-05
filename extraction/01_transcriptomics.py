@@ -1,3 +1,32 @@
+
+# ABAGEN_PANDAS_COMPAT
+import pandas as _pd
+import inspect as _inspect
+
+if "inplace" not in _inspect.signature(
+    _pd.DataFrame.set_axis
+).parameters:
+    _original_set_axis = _pd.DataFrame.set_axis
+
+    def _compatible_set_axis(
+        self, labels, axis=0, inplace=False, **kwargs
+    ):
+        if inplace:
+            self.axes[axis]
+            if axis in (0, "index"):
+                self.index = labels
+            elif axis in (1, "columns"):
+                self.columns = labels
+            else:
+                raise ValueError(f"Invalid axis: {axis}")
+            return None
+
+        return _original_set_axis(
+            self, labels, axis=axis, **kwargs
+        )
+
+    _pd.DataFrame.set_axis = _compatible_set_axis
+
 #!/usr/bin/env python3
 
 
