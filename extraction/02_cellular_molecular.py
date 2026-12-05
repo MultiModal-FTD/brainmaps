@@ -108,6 +108,31 @@ def extract_zhang():
                     rf"{n}_7Net",f.name
                 ) else lookup
             )
+            # HISTORICAL_SCHAEFER_ALIASES
+            historical = pd.read_csv(
+                root / "sources/schaefer_reference/historical"
+                / f"atlas{args.atlas}_historical_lookup.tsv",
+                sep="\t"
+            )
+            
+            assert len(historical) == n
+            assert historical.historical_key.is_unique
+            assert historical.target_id.is_unique
+            assert historical.historical_overlap.min() == 1
+            assert historical.target_overlap.min() == 1
+            
+            active_lookup = dict(active_lookup)
+            
+            for row in historical.itertuples(index=False):
+                key = norm(row.historical_label)
+                target = int(row.target_id)
+            
+                if key in active_lookup:
+                    assert active_lookup[key] == target, (
+                        key, active_lookup[key], target
+                    )
+                else:
+                    active_lookup[key] = target
 
             parcel_cols = [
                 c for c in x.columns
