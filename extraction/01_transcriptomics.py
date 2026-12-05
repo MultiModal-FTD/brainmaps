@@ -1,4 +1,25 @@
 
+# ABAGEN_APPEND_COMPAT
+import pandas as _pd
+
+if not hasattr(_pd.DataFrame, "append"):
+    def _append_compat(self, other, ignore_index=False,
+                       verify_integrity=False, sort=False):
+        if isinstance(other, dict):
+            other = _pd.DataFrame([other])
+        elif isinstance(other, _pd.Series):
+            other = other.to_frame().T
+        objects = other if isinstance(other, list) else [other]
+        return _pd.concat(
+            [self] + objects,
+            ignore_index=ignore_index,
+            verify_integrity=verify_integrity,
+            sort=sort
+        )
+
+    _pd.DataFrame.append = _append_compat
+
+
 # ABAGEN_PANDAS_COMPAT
 import pandas as _pd
 import inspect as _inspect
