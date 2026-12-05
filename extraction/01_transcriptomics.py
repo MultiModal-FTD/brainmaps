@@ -1,4 +1,156 @@
 
+
+def extract_pathway_definitions(root):
+    from pathlib import Path
+    import pandas as pd
+    import gzip
+    import zipfile
+    import json
+
+    root = Path(root)
+    src = root / "sources/pathways"
+    out = root / "transcriptomics/pathways"
+    out.mkdir(parents=True, exist_ok=True)
+
+    reactome = []
+
+    with zipfile.ZipFile(
+        src / "ReactomePathways.gmt.zip"
+    ) as z:
+        names = [
+            n for n in z.namelist()
+            if n.endswith(".gmt")
+        ]
+        assert names
+
+        for name in names:
+            with z.open(name) as f:
+                for line in f:
+                    fields = line.decode().strip().split("\t")
+                    if len(fields) < 3:
+                        continue
+
+                    pathway, identifier, *genes = fields
+
+                    for gene in set(genes):
+                        reactome.append((
+                            identifier, pathway, gene
+                        ))
+
+    reactome = pd.DataFrame(
+        reactome,
+        columns=["pathway_id", "pathway_name", "gene_symbol"]
+    ).drop_duplicates()
+
+    reactome.to_csv(
+        out / "reactome_memberships.tsv.gz",
+        sep="\t", index=False
+    )
+
+    go = set()
+
+    with gzip.open(
+        src / "goa_human.gaf.gz", "rt"
+    ) as f:
+        for line in f:
+            if line.startswith("!"):
+                continue
+
+            fields = line.rstrip("\n").split("\t")
+
+            if len(fields) < 15:
+                continue
+            if "NOT" in fields[3].split("|"):
+                continue
+            if fields[12].split("|")[0] != "taxon:9606":
+                continue
+
+            go.add((
+                fields[4], fields[2],
+                fields[6], fields[8]
+            ))
+
+    go = pd.DataFrame(
+        sorted(go),
+        columns=[
+            "go_id", "gene_symbol",
+            "evidence_code", "aspect"
+        ]
+    )
+
+    go.to_csv(
+        out / "go_memberships.tsv.gz",
+        sep="\t", index=False
+    )
+
+    terms = []
+
+    for block in (
+        src / "go-basic.obo"
+    ).read_text().split("[Term]")[1:]:
+
+        term = {}
+
+        for line in block.splitlines():
+            if line.startswith("["):
+                break
+
+            for key in [
+                "id", "name", "namespace", "is_obsolete"
+            ]:
+                if line.startswith(key + ": "):
+                    term[key] = line.split(": ", 1)[1]
+
+        if (
+            "id" in term
+            and term.get("is_obsolete") != "true"
+        ):
+            terms.append(term)
+
+    pd.DataFrame(terms).to_csv(
+        out / "go_terms.tsv",
+        sep="\t", index=False
+    )
+
+    assert len(reactome) > 0
+    assert len(go) > 0
+
+    qc = {
+        "status": "PASS_PATHWAY_DEFINITION_EXTRACTION",
+        "reactome_pathways": int(
+            reactome.pathway_id.nunique()
+        ),
+        "reactome_genes": int(
+            reactome.gene_symbol.nunique()
+        ),
+        "reactome_memberships": len(reactome),
+        "go_terms": int(go.go_id.nunique()),
+        "go_genes": int(go.gene_symbol.nunique()),
+        "go_memberships": len(go),
+        "spatial_scoring": "pending AHBA expression"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+    print(json.dumps(qc, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--pathways" in sys.argv:
+        import argparse
+
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--pathways", action="store_true")
+        ap.add_argument("--root", required=True)
+        args = ap.parse_args()
+
+        extract_pathway_definitions(args.root)
+        sys.exit(0)
+
+
 # ABAGEN_APPEND_COMPAT
 import pandas as _pd
 
