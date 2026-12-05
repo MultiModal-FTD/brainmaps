@@ -217,8 +217,15 @@ def vasa_spins(coords, hemiid, n_rotate, seed):
 def _vector_corr_with_spins_full(x, y, spins):
     x = np.asarray(x, float)
     y = np.asarray(y, float)
-    if len(x) != 100 or len(y) != 100:
-        raise ValueError("Spin inference requires exact 100-parcel vectors.")
+    if len(x) != len(y) or len(x) not in (50, 100):
+        raise ValueError(
+            "Spin inference requires matching 50- or 100-parcel vectors."
+        )
+    spins = np.asarray(spins)
+    if spins.ndim != 2 or spins.shape[0] != len(x):
+        raise ValueError("Spin dimensions do not match parcel coverage.")
+    if spins.size == 0 or spins.min() < 0 or spins.max() >= len(x):
+        raise ValueError("Invalid spatial permutation indices.")
     if not (np.isfinite(x).all() and np.isfinite(y).all()):
         return None
 
