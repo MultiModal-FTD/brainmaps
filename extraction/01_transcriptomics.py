@@ -1,5 +1,155 @@
 
 
+# APPROVED_GENE_CATEGORY_SIGNATURES
+def extract_gene_category_signatures():
+    import argparse
+    import json
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--gene-signatures", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--catalogue", required=True)
+    parser.add_argument("--atlas", type=int, required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas
+
+    source = root / "transcriptomics" / f"atlas{n}"
+    out = source / "gene_category_signatures"
+    out.mkdir(parents=True, exist_ok=True)
+
+    expr = pd.read_csv(
+        source / "all_genes.tsv.gz",
+        sep="\t", index_col="region_id"
+    )
+
+    catalogue = pd.read_csv(
+        Path(args.catalogue) / "approved_annotations.tsv",
+        sep="\t"
+    )
+
+    genes = catalogue[
+        catalogue["worksheet"].str.startswith("gene_")
+    ].copy()
+
+    assert genes.worksheet.nunique() == 11
+    assert len(expr) == n
+    assert expr.columns.is_unique
+
+    # Standardize within anatomical compartments.
+    # Avoid mixing cortical and subcortical expression scales.
+    c = n - 16
+    z = expr.copy().astype(float)
+
+    for ids in [list(range(1, c+1)),
+                list(range(c+1, n+1))]:
+
+        block = expr.loc[ids]
+        sd = block.std(axis=0, ddof=0).replace(0, np.nan)
+
+        z.loc[ids] = (
+            block - block.mean(axis=0)
+        ).div(sd)
+
+    maps = {}
+    coverage = {}
+    registry = []
+    memberships = []
+
+    for category, group in genes.groupby("worksheet"):
+
+        requested = sorted(set(
+            group["Annotation label"].dropna().astype(str)
+        ))
+
+        matched = [g for g in requested if g in z.columns]
+        missing = sorted(set(requested) - set(matched))
+
+        for g in requested:
+            memberships.append({
+                "category": category,
+                "gene_symbol": g,
+                "matched": g in matched
+            })
+
+        if not matched:
+            continue
+
+        block = z[matched]
+        count = block.notna().sum(axis=1)
+        minimum = int(np.ceil(0.8 * len(matched)))
+
+        signature = block.mean(axis=1).where(
+            count >= minimum
+        )
+
+        maps[category] = signature
+        coverage[category] = count / len(matched)
+
+        registry.append({
+            "category": category,
+            "requested_genes": len(requested),
+            "matched_genes": len(matched),
+            "gene_match_fraction": len(matched)/len(requested),
+            "finite_regions": int(signature.notna().sum()),
+            "missing_genes": ";".join(missing),
+            "matched_gene_symbols": ";".join(matched)
+        })
+
+    result = pd.DataFrame(maps, index=expr.index)
+    result.index.name = "region_id"
+
+    result.to_csv(
+        out / "category_signatures.tsv",
+        sep="\t"
+    )
+
+    pd.DataFrame(coverage).to_csv(
+        out / "regional_gene_coverage.tsv",
+        sep="\t"
+    )
+
+    pd.DataFrame(registry).to_csv(
+        out / "signature_registry.tsv",
+        sep="\t", index=False
+    )
+
+    pd.DataFrame(memberships).to_csv(
+        out / "gene_membership.tsv",
+        sep="\t", index=False
+    )
+
+    report = {
+        "status": "PASS_GENE_CATEGORY_SIGNATURES",
+        "atlas": n,
+        "n_signatures": len(maps),
+        "n_requested_memberships": len(memberships),
+        "standardization": "within anatomical compartment",
+        "aggregation": "mean standardized expression",
+        "minimum_regional_gene_coverage": 0.8,
+        "interpretation": "unsigned expression signatures"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _signature_sys
+    if "--gene-signatures" in _signature_sys.argv:
+        extract_gene_category_signatures()
+        raise SystemExit(0)
+
+
+
+
 # PATHWAY_SPATIAL_SIGNATURES
 def extract_pathway_signatures():
     import argparse
