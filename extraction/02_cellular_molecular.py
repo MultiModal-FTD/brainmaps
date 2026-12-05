@@ -1,6 +1,82 @@
 #!/usr/bin/env python3
 
 
+def extract_neuromaps_inventory(root):
+    import json
+    from pathlib import Path
+    import pandas as pd
+    import neuromaps
+    from neuromaps import datasets
+
+    out = Path(root) / "cellular_molecular/neuromaps"
+    out.mkdir(parents=True, exist_ok=True)
+
+    annotations = datasets.available_annotations(
+        return_restricted=False
+    )
+
+    df = pd.DataFrame(
+        annotations,
+        columns=["source", "descriptor", "space", "density"]
+    )
+
+    df["annotation_id"] = (
+        df.source + "_" + df.descriptor
+    )
+
+    df["status"] = "available_public"
+
+    df.to_csv(
+        out / "complete_inventory.tsv",
+        sep="\t", index=False
+    )
+
+    unique = df.groupby(
+        ["source", "descriptor"]
+    ).agg(
+        n_representations=("space", "size"),
+        spaces=("space", lambda x: ";".join(sorted(set(x))))
+    ).reset_index()
+
+    unique.to_csv(
+        out / "unique_annotations.tsv",
+        sep="\t", index=False
+    )
+
+    qc = {
+        "neuromaps_version": neuromaps.__version__,
+        "n_spatial_representations": len(df),
+        "n_unique_annotations": len(unique),
+        "status": "PASS_NEUROMAPS_INVENTORY"
+    }
+
+    (out / "inventory_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+
+    print(json.dumps(qc, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--neuromaps-inventory" in sys.argv:
+        import argparse
+
+        ap = argparse.ArgumentParser()
+        ap.add_argument(
+            "--neuromaps-inventory", action="store_true"
+        )
+        ap.add_argument("--root", required=True)
+
+        args = ap.parse_args()
+
+        extract_neuromaps_inventory(args.root)
+        sys.exit(0)
+
+
+
+
 # ============================================================
 # Allen Brain Cell Atlas: public metadata acquisition
 # ============================================================
