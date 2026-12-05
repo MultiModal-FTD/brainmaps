@@ -1,6 +1,115 @@
 """Spatial harmonization and quality control."""
 
 
+# PARALLEL_SOURCE_READINESS
+def audit_source_readiness():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source-readiness", required=True)
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    domain = args.source_readiness
+
+    domains = {
+        "developmental": ["brainspan"],
+        "cellular": ["allen_cells"],
+        "protein": ["protein", "hpa", "human_protein_atlas"],
+        "histology": ["cytoarchitecture", "bigbrain"],
+        "developmental_mri": ["developmental_mri", "enigma"],
+        "epigenomics": ["epigenomics", "psychencode", "methylation"]
+    }
+
+    out = root / "source_readiness"
+    out.mkdir(parents=True, exist_ok=True)
+
+    if domain == "summary":
+        reports = []
+
+        for name in domains:
+            p = out / f"{name}.json"
+
+            if p.exists():
+                reports.append(json.loads(p.read_text()))
+            else:
+                reports.append({
+                    "domain": name,
+                    "status": "AUDIT_MISSING"
+                })
+
+        (out / "summary.json").write_text(
+            json.dumps(reports, indent=2)
+        )
+
+        print(json.dumps(reports, indent=2))
+        return
+
+    inventory = []
+
+    for name in domains[domain]:
+        directory = root / "sources" / name
+
+        if not directory.exists():
+            continue
+
+        for p in directory.rglob("*"):
+            if not p.is_file():
+                continue
+
+            if ".git" in p.parts:
+                continue
+
+            if not p.name.lower().endswith((
+                ".csv", ".csv.gz", ".tsv", ".tsv.gz",
+                ".nii", ".nii.gz", ".gii", ".mgh",
+                ".mgz", ".h5", ".h5ad", ".parquet",
+                ".zip", ".tar.gz", ".bed", ".bed.gz",
+                ".bigwig", ".bw", ".npy", ".mat"
+            )):
+                continue
+
+            size = p.stat().st_size
+
+            if size == 0:
+                continue
+
+            inventory.append({
+                "file": str(p.relative_to(root)),
+                "bytes": size
+            })
+
+    report = {
+        "domain": domain,
+        "status": (
+            "CANDIDATE_FILES_PRESENT"
+            if inventory else "SOURCE_ACQUISITION_REQUIRED"
+        ),
+        "n_files": len(inventory),
+        "total_bytes": sum(x["bytes"] for x in inventory),
+        "scientific_validation": "pending",
+        "files": inventory
+    }
+
+    (out / f"{domain}.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(domain, report["status"], len(inventory))
+
+
+if __name__ == "__main__":
+    import sys as _readiness_sys
+    if "--source-readiness" in _readiness_sys.argv:
+        audit_source_readiness()
+        raise SystemExit(0)
+
+
+
+
 # ALLEN_BRAINSPAN_ANATOMICAL_CROSSWALK
 def harmonize_native_anatomy():
     import argparse
