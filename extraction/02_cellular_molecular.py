@@ -1,5 +1,175 @@
 
 
+# ROADMAP_EPIGENOMIC_EXTRACTION
+def extract_roadmap():
+    import argparse
+    import json
+    import hashlib
+    from pathlib import Path
+
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--roadmap", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    source = root / "sources/epigenomics/roadmap"
+    out = root / "cellular_molecular/roadmap_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    regions = {
+        "E067": "angular_gyrus",
+        "E068": "anterior_caudate",
+        "E069": "cingulate_gyrus",
+        "E071": "hippocampus",
+        "E072": "inferior_temporal_lobe",
+        "E073": "dorsolateral_prefrontal_cortex",
+        "E074": "substantia_nigra"
+    }
+
+    markers = ["H3K27ac", "H3K4me3", "H3K27me3"]
+
+    columns = [
+        "chrom", "start", "end", "name",
+        "score", "strand", "signal",
+        "pvalue", "qvalue"
+    ]
+
+    records = []
+    inventory = []
+
+    for sample, region in regions.items():
+        for marker in markers:
+            f = source / f"{sample}-{marker}.broadPeak.gz"
+
+            assert f.is_file(), f
+
+            x = pd.read_csv(
+                f, sep="\t", header=None,
+                names=columns, compression="gzip"
+            )
+
+            assert len(x) > 0
+            assert (x.start >= 0).all()
+            assert (x.end > x.start).all()
+            assert np.isfinite(x.signal).all()
+
+            widths = x.end - x.start
+
+            # Merge overlapping genomic intervals.
+            coverage = 0
+
+            for chrom, g in x.groupby("chrom"):
+                g = g.sort_values(["start", "end"])
+                left = right = None
+
+                for a, b in zip(g.start, g.end):
+                    if left is None:
+                        left, right = a, b
+                    elif a <= right:
+                        right = max(right, b)
+                    else:
+                        coverage += right - left
+                        left, right = a, b
+
+                if left is not None:
+                    coverage += right - left
+
+            records.append({
+                "sample": sample,
+                "region": region,
+                "marker": marker,
+                "peak_count": len(x),
+                "genomic_coverage_bp": coverage,
+                "median_peak_width_bp": float(widths.median()),
+                "median_peak_signal": float(x.signal.median()),
+                "length_weighted_peak_signal": float(
+                    np.average(x.signal, weights=widths)
+                )
+            })
+
+            inventory.append({
+                "sample": sample,
+                "region": region,
+                "marker": marker,
+                "filename": f.name,
+                "bytes": f.stat().st_size,
+                "sha256": hashlib.sha256(
+                    f.read_bytes()
+                ).hexdigest(),
+                "source_url":
+                    "https://egg2.wustl.edu/roadmap/data/"
+                    "byFileType/peaks/consolidated/broadPeak/"
+                    + f.name
+            })
+
+    df = pd.DataFrame(records)
+
+    df.to_csv(
+        out / "histone_features_long.tsv",
+        sep="\t", index=False
+    )
+
+    features = [
+        "peak_count",
+        "genomic_coverage_bp",
+        "median_peak_width_bp",
+        "median_peak_signal",
+        "length_weighted_peak_signal"
+    ]
+
+    wide = df.pivot(
+        index="region",
+        columns="marker",
+        values=features
+    )
+
+    wide.columns = [
+        f"{marker}__{feature}"
+        for feature, marker in wide.columns
+    ]
+
+    wide.to_csv(
+        out / "histone_annotations.tsv",
+        sep="\t"
+    )
+
+    pd.DataFrame(inventory).to_csv(
+        out / "source_inventory.tsv",
+        sep="\t", index=False
+    )
+
+    qc = {
+        "status": "PASS_ROADMAP_NATIVE_EXTRACTION",
+        "n_files": len(inventory),
+        "n_regions": len(wide),
+        "n_markers": len(markers),
+        "n_features": len(wide.columns),
+        "spatial_status": "NATIVE_TISSUE_ANATOMY",
+        "measurement": "Called ChIP-seq peak summaries",
+        "cross_sample_comparability": "pending assay QC",
+        "schaefer_projection": False
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+
+    print(json.dumps(qc, indent=2))
+
+
+import sys as _roadmap_sys
+
+if __name__ == "__main__" and "--roadmap" in _roadmap_sys.argv:
+    extract_roadmap()
+    raise SystemExit(0)
+
+
+
+
 # ZHANG_CELLULAR_EXTRACTION
 def extract_zhang():
     import argparse
