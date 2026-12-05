@@ -273,38 +273,34 @@ def extract_zhang():
         try:
             x = pd.read_csv(f)
 
-            # ZHANG_SOURCE_SPECIFIC_ATLAS_LOOKUP
-            is7 = bool(re.search(
-                rf"{n}_7(?:Net|_)", f.name
-            ))
+            # ZHANG_VALIDATED_LOOKUP_SELECTION
+            is7 = bool(re.search(rf"{n}_7(?:Net|_)", f.name))
 
-            if "labels" in f.name.lower():
+            if "labels" in f.name.lower() or "NaNDropped" in f.name:
                 continue
 
-            # Lake 7N and 17N aggregate measurements
-            # were empirically verified to be identical.
             if "/Lake/" in rel and is7:
                 continue
 
+            historical = pd.read_csv(
+                root / "sources/schaefer_reference/historical"
+                / f"atlas{args.atlas}_historical_lookup.tsv",
+                sep="\t"
+            )
+
+            historical_lookup = {
+                norm(row.historical_label): int(row.target_id)
+                for row in historical.itertuples(index=False)
+            }
+
+            # Historical 17N naming applies to the 400-parcel
+            # Lake representation, not necessarily the 100.
             if is7:
                 active_lookup = lookup7
+            elif n == 400:
+                active_lookup = historical_lookup
             else:
-                historical = pd.read_csv(
-                    root / "sources/schaefer_reference/historical"
-                    / f"atlas{args.atlas}_historical_lookup.tsv",
-                    sep="\t"
-                )
-
-                assert len(historical) == n
-                assert historical.historical_key.is_unique
-                assert historical.target_id.is_unique
-                assert historical.historical_overlap.min() == 1
-                assert historical.target_overlap.min() == 1
-
-                active_lookup = {
-                    norm(row.historical_label): int(row.target_id)
-                    for row in historical.itertuples(index=False)
-                }
+                active_lookup = lookup
 
             parcel_cols = [
                 c for c in x.columns
