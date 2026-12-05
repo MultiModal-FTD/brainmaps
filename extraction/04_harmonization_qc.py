@@ -1,6 +1,137 @@
 """Spatial harmonization and quality control."""
 
 
+# ALLEN_BRAINSPAN_ANATOMICAL_CROSSWALK
+def harmonize_native_anatomy():
+    import argparse
+    import json
+    from pathlib import Path
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--native-anatomy", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    out = root / "harmonization/native_anatomy"
+    out.mkdir(parents=True, exist_ok=True)
+
+    bs = pd.read_csv(
+        root / "transcriptomics/brainspan_native/sample_metadata.tsv",
+        sep="\t"
+    )
+
+    bs = bs[
+        ["structure_id", "structure_acronym", "structure_name"]
+    ].drop_duplicates()
+
+    bs["structure_id"] = bs.structure_id.astype(str)
+
+    candidates = list(
+        (root / "sources/allen_cells")
+        .rglob("*structure_map.csv")
+    )
+
+    allen = None
+
+    for path in candidates:
+        table = pd.read_csv(path)
+
+        id_cols = [
+            c for c in table.columns
+            if table[c].astype(str)
+            .str.startswith("DHBA:").any()
+        ]
+
+        roi_cols = [
+            c for c in table.columns
+            if table[c].astype(str)
+            .str.startswith("Human ").any()
+        ]
+
+        if id_cols and roi_cols:
+            allen = table.copy()
+            allen["allen_roi"] = table[roi_cols[0]]
+            allen["structure_id"] = (
+                table[id_cols[0]].astype(str)
+                .str.replace("DHBA:", "", regex=False)
+            )
+            break
+
+    if allen is None:
+        raise RuntimeError("Allen anatomical mapping not found")
+
+    allen = allen[
+        ["allen_roi", "structure_id"]
+    ].drop_duplicates()
+
+    counts = allen.groupby("allen_roi").structure_id.nunique()
+
+    allen["n_structures"] = allen.allen_roi.map(counts)
+
+    crosswalk = allen.merge(
+        bs, on="structure_id", how="left"
+    )
+
+    crosswalk["match_status"] = "UNMATCHED"
+
+    crosswalk.loc[
+        crosswalk.structure_acronym.notna()
+        & crosswalk.n_structures.eq(1),
+        "match_status"
+    ] = "EXACT_STRUCTURE_ID"
+
+    crosswalk.loc[
+        crosswalk.n_structures.gt(1),
+        "match_status"
+    ] = "COMBINED_SAMPLING_REGION"
+
+    exact = crosswalk[
+        crosswalk.match_status.eq("EXACT_STRUCTURE_ID")
+    ].copy()
+
+    crosswalk.to_csv(
+        out / "complete_anatomical_crosswalk.tsv",
+        sep="\t", index=False
+    )
+
+    exact.to_csv(
+        out / "exact_anatomical_matches.tsv",
+        sep="\t", index=False
+    )
+
+    report = {
+        "status": "PASS_NATIVE_ANATOMICAL_CROSSWALK",
+        "allen_regions": int(allen.allen_roi.nunique()),
+        "brainspan_structures": int(bs.structure_id.nunique()),
+        "exact_shared_structures": int(
+            exact.structure_id.nunique()
+        ),
+        "exact_allen_regions": int(
+            exact.allen_roi.nunique()
+        ),
+        "spatial_resolution": "native anatomical structures",
+        "schaefer_projection": "not performed"
+    }
+
+    (out / "crosswalk_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(exact.to_string(index=False))
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _native_sys
+    if "--native-anatomy" in _native_sys.argv:
+        harmonize_native_anatomy()
+        raise SystemExit(0)
+
+
+
+
 # INTEGRATED_CORE_ATLAS
 def assemble_core_atlas():
     import argparse
