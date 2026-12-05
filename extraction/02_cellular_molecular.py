@@ -1,5 +1,145 @@
 
 
+# PAK_MITOBRAIN_EXTRACTION
+def extract_spatial_biology():
+    import argparse
+    import json
+    from pathlib import Path
+
+    import nibabel as nib
+    import numpy as np
+    import pandas as pd
+    from nilearn.image import resample_to_img
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--spatial-biology", choices=["pak", "mitobrain"], required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, choices=[116,416], required=True)
+    parser.add_argument("--atlas-image", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    atlas = nib.load(args.atlas_image)
+    labels = atlas.get_fdata().astype(int)
+    ids = np.arange(1, args.atlas + 1)
+
+    assert np.array_equal(np.unique(labels[labels > 0]), ids)
+
+    if args.spatial_biology == "pak":
+        source = root / "sources/cellular/pak2024"
+        names = ["ast", "end", "mic", "neu", "oli", "opc"]
+    else:
+        source = root / "sources/mitobrain"
+        names = ["CI", "CII", "CIV", "MitoD", "TRC", "MRC"]
+
+    out = root / "cellular_molecular" / (
+        f"atlas{args.atlas}_{args.spatial_biology}"
+    )
+    out.mkdir(parents=True, exist_ok=True)
+
+    values = pd.DataFrame(index=ids)
+    coverage = pd.DataFrame(index=ids)
+    registry = []
+
+    for name in names:
+        candidates = [
+            p for p in source.rglob("*.nii*")
+            if p.name in (name + ".nii", name + ".nii.gz")
+        ]
+        assert len(candidates) == 1, (name, candidates)
+
+        p = candidates[0]
+        img = nib.squeeze_image(nib.load(p))
+        data = img.get_fdata()
+        assert data.ndim == 3
+
+        # Conservative provisional support:
+        # exclude zero-valued background.
+        valid = np.isfinite(data) & (data != 0)
+
+        numerator = nib.Nifti1Image(
+            np.where(valid, data, 0), img.affine
+        )
+        denominator = nib.Nifti1Image(
+            valid.astype(np.float32), img.affine
+        )
+
+        def resample(x):
+            return resample_to_img(
+                x, atlas,
+                interpolation="linear",
+                force_resample=True,
+                copy_header=True,
+                fill_value=0
+            ).get_fdata()
+
+        num = resample(numerator)
+        den = resample(denominator)
+
+        supported = den >= 0.999
+        y = np.full(labels.shape, np.nan)
+        y[supported] = num[supported] / den[supported]
+
+        means, fractions = [], []
+
+        for i in ids:
+            parcel = labels == i
+            v = y[parcel]
+            finite = np.isfinite(v)
+            fraction = float(finite.mean())
+
+            fractions.append(fraction)
+            means.append(
+                float(v[finite].mean())
+                if finite.any() else np.nan
+            )
+
+        values[name] = means
+        coverage[name] = fractions
+
+        registry.append({
+            "annotation": name,
+            "source_file": str(p),
+            "source_shape": str(img.shape),
+            "source_orientation": "".join(nib.aff2axcodes(img.affine)),
+            "finite_regions": int(np.isfinite(means).sum()),
+            "status": "EXTRACTED_QC_PENDING",
+            "support": "finite_nonzero_conservative",
+            "hemisphere_mirroring": False
+        })
+
+    values.index.name = "region_id"
+    coverage.index.name = "region_id"
+
+    values.to_csv(out / "annotations.tsv", sep="\t")
+    coverage.to_csv(out / "voxel_coverage.tsv", sep="\t")
+    pd.DataFrame(registry).to_csv(
+        out / "annotation_registry.tsv", sep="\t", index=False
+    )
+
+    qc = {
+        "status": "SPATIAL_BIOLOGY_EXTRACTION_QC_PENDING",
+        "source": args.spatial_biology,
+        "atlas": args.atlas,
+        "annotations": len(names),
+        "hemisphere_mirroring": False,
+        "source_template_validation": "pending",
+        "source_mask_validation": "pending"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+    print(json.dumps(qc, indent=2))
+
+
+if __name__ == "__main__" and "--spatial-biology" in __import__("sys").argv:
+    extract_spatial_biology()
+    raise SystemExit(0)
+
+
+
+
 # HPA_QUANTITATIVE_PROTEOMICS
 def extract_hpa_mass_spectrometry(root):
     import pandas as pd
