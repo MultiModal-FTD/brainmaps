@@ -1,5 +1,350 @@
 #!/usr/bin/env python3
 
+
+# ============================================================
+# BrainSpan developmental transcriptomics
+# ============================================================
+
+def extract_brainspan(root, catalogue):
+    import json
+    import re
+    from pathlib import Path
+
+    import numpy as np
+    import pandas as pd
+
+    root = Path(root)
+    catalogue = Path(catalogue)
+
+    source = root / "sources/brainspan"
+    out = root / "transcriptomics/brainspan_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    rows = pd.read_csv(source / "rows_metadata.csv")
+    cols = pd.read_csv(source / "columns_metadata.csv")
+
+    raw = pd.read_csv(
+        source / "expression_matrix.csv",
+        header=None,
+        index_col=0
+    )
+
+    assert rows.row_num.is_unique
+    assert cols.column_num.is_unique
+    assert raw.index.is_unique
+
+    assert raw.shape == (len(rows), len(cols))
+    assert raw.index.tolist() == rows.row_num.tolist()
+    assert cols.column_num.tolist() == list(
+        range(1, len(cols) + 1)
+    )
+
+    raw.columns = cols.column_num.tolist()
+
+    assert not np.isinf(raw.to_numpy()).any()
+    assert not (raw < 0).any().any()
+
+    def parse_age(value):
+        m = re.fullmatch(
+            r"(\d+(?:\.\d+)?)\s+(pcw|mos|yrs)",
+            str(value).strip()
+        )
+
+        if m is None:
+            raise ValueError(f"Unknown age: {value}")
+
+        n = float(m.group(1))
+        unit = m.group(2)
+
+        if unit == "pcw":
+            return (n - 38) / 52.1775
+        if unit == "mos":
+            return n / 12
+        return n
+
+    cols["age_years_from_birth"] = cols.age.map(parse_age)
+
+    cols["period"] = np.where(
+        cols.age.str.endswith("pcw"),
+        "prenatal",
+        "postnatal"
+    )
+
+    cols.to_csv(
+        out / "sample_metadata.tsv",
+        sep="\t", index=False
+    )
+
+    rows.to_csv(
+        out / "gene_metadata.tsv",
+        sep="\t", index=False
+    )
+
+    raw.index.name = "row_num"
+
+    raw.to_csv(
+        out / "all_expression.tsv.gz",
+        sep="\t", compression="gzip"
+    )
+
+    (out / "source_readme.txt").write_text(
+        (source / "readme.txt").read_text()
+    )
+
+    coverage = cols.groupby(
+        ["structure_id", "structure_acronym",
+         "structure_name"]
+    ).agg(
+        n_samples=("column_num", "size"),
+        n_donors=("donor_id", "nunique"),
+        n_ages=("age", "nunique"),
+        minimum_age=("age_years_from_birth", "min"),
+        maximum_age=("age_years_from_birth", "max")
+    ).reset_index()
+
+    coverage.to_csv(
+        out / "regional_coverage.tsv",
+        sep="\t", index=False
+    )
+
+    features = []
+    trajectories = []
+
+    for sid, meta in cols.groupby("structure_id"):
+
+        name = meta.structure_acronym.iloc[0]
+
+        print(
+            "Processing:", name,
+            "donors:", meta.donor_id.nunique(),
+            flush=True
+        )
+
+        # Equal donor weighting within each structure.
+        x = raw.loc[:, meta.column_num].T.copy()
+
+        x.index = pd.MultiIndex.from_frame(
+            meta[["donor_id", "age_years_from_birth"]]
+        )
+
+        donor = x.groupby(level=[0, 1]).mean()
+
+        ages = donor.index.get_level_values(
+            "age_years_from_birth"
+        ).to_numpy()
+
+        # Age-specific means; no interpolation.
+        trajectory = donor.groupby(
+            level="age_years_from_birth"
+        ).mean().T
+
+        trajectory.columns = [
+            float(a) for a in trajectory.columns
+        ]
+
+        t = trajectory.stack().rename(
+            "mean_expression"
+        ).reset_index()
+
+        t.columns = [
+            "row_num",
+            "age_years_from_birth",
+            "mean_expression"
+        ]
+
+        t["structure_id"] = sid
+        t["structure_acronym"] = name
+
+        age_counts = donor.groupby(
+            level="age_years_from_birth"
+        ).count().T
+
+        ac = age_counts.stack().rename(
+            "n_donors"
+        ).reset_index()
+
+        ac.columns = [
+            "row_num",
+            "age_years_from_birth",
+            "n_donors"
+        ]
+
+        t = t.merge(
+            ac,
+            on=["row_num", "age_years_from_birth"],
+            validate="one_to_one"
+        )
+
+        trajectories.append(t)
+
+        f = pd.DataFrame(index=raw.index)
+
+        f["structure_id"] = sid
+        f["structure_acronym"] = name
+
+        f["n_donors"] = donor.notna().sum(axis=0)
+        f["mean_expression"] = donor.mean(axis=0)
+        f["expression_sd"] = donor.std(axis=0)
+
+        for period, mask in {
+            "prenatal": ages < 0,
+            "postnatal": ages >= 0,
+            "adult": ages >= 18
+        }.items():
+
+            sub = donor.iloc[np.flatnonzero(mask)]
+
+            count = sub.notna().sum(axis=0)
+
+            f[f"{period}_n_donors"] = count
+
+            f[f"{period}_mean"] = (
+                sub.mean(axis=0).where(count >= 3)
+            )
+
+            # Descriptive linear slope of log1p expression
+            # per year, requiring at least 3 distinct ages.
+            slope = np.full(len(raw), np.nan)
+
+            if period != "adult" and len(sub) >= 3:
+
+                a = ages[mask]
+                y = np.log1p(sub.to_numpy())
+
+                valid = np.isfinite(y).all(axis=0)
+
+                if np.unique(a).size >= 3:
+                    centered = a - a.mean()
+
+                    slope[valid] = (
+                        centered @ y[:, valid]
+                    ) / np.sum(centered ** 2)
+
+            f[f"{period}_slope"] = slope
+
+        f["prenatal_postnatal_log_contrast"] = (
+            np.log1p(f["prenatal_mean"])
+            - np.log1p(f["postnatal_mean"])
+        )
+
+        f["n_sampled_ages"] = (
+            trajectory.notna().sum(axis=1)
+        )
+
+        # Peak observed age, not an estimated maturation age.
+        peak = pd.Series(np.nan, index=raw.index)
+
+        eligible = f["n_sampled_ages"] >= 3
+
+        peak.loc[eligible] = (
+            trajectory.loc[eligible]
+            .idxmax(axis=1)
+            .astype(float)
+        )
+
+        f["peak_sampled_age_years"] = peak
+
+        features.append(f.reset_index())
+
+    features = pd.concat(features, ignore_index=True)
+
+    features = features.merge(
+        rows,
+        on="row_num",
+        validate="many_to_one"
+    )
+
+    features.to_csv(
+        out / "developmental_features.tsv.gz",
+        sep="\t", index=False, compression="gzip"
+    )
+
+    pd.concat(
+        trajectories, ignore_index=True
+    ).to_csv(
+        out / "developmental_trajectories.tsv.gz",
+        sep="\t", index=False, compression="gzip"
+    )
+
+    approved = pd.read_csv(
+        catalogue / "approved_annotations.tsv",
+        sep="\t"
+    )
+
+    selected = approved[
+        approved.worksheet.str.startswith("gene_")
+        | approved.worksheet.eq("developmental_expression")
+    ].copy()
+
+    labels = set(
+        selected["Annotation label"].dropna().astype(str)
+    )
+
+    subset = features[
+        features.gene_symbol.isin(labels)
+    ]
+
+    subset.to_csv(
+        out / "approved_gene_features.tsv.gz",
+        sep="\t", index=False, compression="gzip"
+    )
+
+    selected["exact_gene_symbol_match"] = (
+        selected["Annotation label"].isin(rows.gene_symbol)
+    )
+
+    selected.to_csv(
+        out / "catalogue_coverage.tsv",
+        sep="\t", index=False
+    )
+
+    qc = {
+        "status": "PASS_BRAINSPAN_NATIVE_EXTRACTION",
+        "n_transcriptomic_entries": len(rows),
+        "n_unique_gene_symbols": rows.gene_symbol.nunique(),
+        "n_samples": len(cols),
+        "n_donors": cols.donor_id.nunique(),
+        "n_structures": cols.structure_id.nunique(),
+        "n_feature_rows": len(features),
+        "n_approved_feature_rows": len(subset),
+        "n_exact_matched_approved_labels": int(
+            subset.gene_symbol.nunique()
+        ),
+        "spatial_resolution": "native anatomical structures",
+        "harmonization": "pending",
+        "minimum_donors_period_mean": 3,
+        "minimum_distinct_ages_slope": 3,
+        "minimum_sampled_ages_peak": 3,
+        "age_conversion": "38 pcw assumed at birth",
+        "duplicate_gene_symbols": "preserved by row_num"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+
+    print(json.dumps(qc, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--brainspan" in sys.argv:
+        import argparse
+
+        bp = argparse.ArgumentParser()
+        bp.add_argument("--brainspan", action="store_true")
+        bp.add_argument("--root", required=True)
+        bp.add_argument("--catalogue", required=True)
+
+        ba = bp.parse_args()
+
+        extract_brainspan(ba.root, ba.catalogue)
+
+        sys.exit(0)
+
+
+
 import argparse
 import json
 from pathlib import Path
