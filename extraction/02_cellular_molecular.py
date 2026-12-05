@@ -296,7 +296,70 @@ def extract_zhang():
             # Historical 17N naming applies to the 400-parcel
             # Lake representation, not necessarily the 100.
             if is7:
-                active_lookup = lookup7
+                candidates = [lookup7]
+
+                historical_dir = (
+                    root / "sources/schaefer_reference/historical"
+                )
+
+                for rev in ["c403458", "d1454a6", "a54c9c4"]:
+                    lut = historical_dir / (
+                        f"{rev}_Schaefer2018_{n}Parcels_7Networks_order.txt"
+                    )
+
+                    if not lut.is_file():
+                        continue
+
+                    candidate = {}
+
+                    for line in lut.read_text().splitlines():
+                        fields = line.split()
+
+                        if len(fields) < 2:
+                            continue
+
+                        if not fields[0].isdigit():
+                            continue
+
+                        idx = int(fields[0])
+
+                        if idx not in mapping:
+                            continue
+
+                        if not fields[1].startswith("7Networks_"):
+                            continue
+
+                        candidate[norm(fields[1])] = mapping[idx]
+
+                    if len(candidate) == n:
+                        candidates.append(candidate)
+
+                valid = []
+
+                for candidate in candidates:
+                    cols = [
+                        c for c in x.columns
+                        if norm(c) in candidate
+                    ]
+
+                    if len(cols) != n:
+                        continue
+
+                    ids_candidate = [
+                        candidate[norm(c)] for c in cols
+                    ]
+
+                    if len(set(ids_candidate)) == n:
+                        valid.append((candidate, ids_candidate))
+
+                if valid:
+                    assert all(
+                        v[1] == valid[0][1] for v in valid
+                    ), "Ambiguous historical parcel mapping"
+
+                    active_lookup = valid[0][0]
+                else:
+                    active_lookup = lookup7
             elif n == 400:
                 active_lookup = historical_lookup
             else:
