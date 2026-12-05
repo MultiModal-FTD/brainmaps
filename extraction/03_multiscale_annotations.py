@@ -112,6 +112,91 @@ def extract_bigbrain():
                 "status": "EXTRACTED_QC_PENDING"
             })
 
+
+    # BIGBRAIN_DEPTH_PROFILES
+    profile_file = source / "tpl-fsaverage_den-164k_desc-profiles.txt"
+    mp = np.loadtxt(profile_file, delimiter=",")
+
+    if mp.shape == (327684, 50):
+        mp = mp.T
+
+    assert mp.shape == (50, 327684), mp.shape
+    assert np.nanmin(mp) >= 0
+    assert np.nanmax(mp) <= 65536
+
+    valid_profiles = (
+        np.isfinite(mp).all(axis=0)
+        & (mp != 0).any(axis=0)
+    )
+
+    mp = 65536.0 - mp
+    mp[:, ~valid_profiles] = np.nan
+
+    depth = np.arange(1,51,dtype=float)[:,None]
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        total = np.sum(mp,axis=0)
+        mean_amplitude = np.mean(mp,axis=0)
+        centre = np.sum(mp*depth,axis=0)/total
+        delta = depth-centre
+        variance = np.sum(mp*delta**2,axis=0)/total
+        sd = np.sqrt(variance)
+        skew = np.sum(mp*delta**3,axis=0)/total/sd**3
+        kurt = np.sum(mp*delta**4,axis=0)/total/sd**4
+
+        sample_sd = sd*np.sqrt(total/(total-1))
+        skew = skew*np.sqrt(total*(total-1))/(total-2)
+        kurt = (
+            (total-1)/((total-2)*(total-3))
+            *((total+1)*(kurt-3)+6)+3
+        )
+
+    profile_features = {
+        **{f"histological_depth_{i+1:02d}":mp[i]
+           for i in range(50)},
+        "histological_mean_amplitude":mean_amplitude,
+        "histological_depth_centre":centre,
+        "histological_depth_sd":sample_sd,
+        "histological_depth_skewness":skew,
+        "histological_depth_kurtosis":kurt
+    }
+
+    for hemi, short, offset in [
+        ("L","lh",0),("R","rh",163842)
+    ]:
+        annot = refs / (
+            f"{short}.Schaefer2018_{n}Parcels_17Networks_order.annot"
+        )
+        labels, _, names = read_annot(str(annot))
+
+        assert len(labels) == 163842
+
+        for j,name in enumerate(names):
+            key = norm(name.decode())
+            if key not in lookup:
+                continue
+
+            rid = int(lookup[key])
+            mask = labels == j
+
+            for feature,data in profile_features.items():
+                v = data[offset:offset+163842][mask]
+                valid = np.isfinite(v)
+
+                coverage.loc[rid,feature] = valid.mean()
+
+                if valid.any():
+                    values.loc[rid,feature] = v[valid].mean()
+
+        for feature in profile_features:
+            registry.append({
+                "annotation":feature,
+                "hemisphere":hemi,
+                "source_file":str(profile_file),
+                "space":"fsaverage164k",
+                "status":"EXTRACTED_QC_PENDING"
+            })
+
     assert mapped == set(range(1,n+1)), (
         "Unmatched parcels", sorted(set(range(1,n+1))-mapped)
     )
@@ -133,7 +218,7 @@ def extract_bigbrain():
     qc = {
         "status": "BIGBRAIN_EXTRACTION_QC_PENDING",
         "atlas": args.atlas,
-        "annotations": len(features),
+        "annotations": values.shape[1],
         "matched_cortical_parcels": len(mapped),
         "subcortical_imputation": False,
         "finite_regions": values.notna().sum().to_dict()
