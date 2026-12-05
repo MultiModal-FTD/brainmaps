@@ -1,5 +1,211 @@
 
 
+# ZHANG_CELLULAR_EXTRACTION
+def extract_zhang():
+    import argparse
+    import json
+    import re
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--zhang", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--atlas", type=int, choices=[116,416],
+                        required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    base = Path(args.base)
+    n = args.atlas - 16
+
+    source = root / "sources/cellular/zhang2025"
+    out = root / f"cellular_molecular/atlas{args.atlas}_zhang"
+    out.mkdir(parents=True, exist_ok=True)
+
+    meta = pd.read_csv(
+        base / "atlases/custom"
+        / f"atlas_schaefer{n}-17N_TianS1-16_merged"
+        / "atlas_metadata.csv"
+    )
+
+    id_col = next(c for c in
+        ["roi","node_index","region_id","id"] if c in meta)
+
+    def norm(x):
+        return re.sub(r"[^a-z0-9]","",str(x).lower())
+
+    cortical = meta.loc[meta[id_col].between(1,n)]
+    lookup = dict(zip(cortical.label.map(norm), cortical[id_col]))
+    assert len(lookup) == n
+
+    ids = pd.Index(range(1,args.atlas+1),name="region_id")
+
+    maps = {}
+    donor_maps = {}
+    qc_maps = {}
+    registry = []
+    inventory = []
+
+    for f in sorted(source.rglob("*.csv")):
+        if not re.search(
+            rf"(?<![0-9]){n}_17(?:Net)?", f.name
+        ):
+            continue
+
+        rel = str(f.relative_to(source))
+
+        try:
+            x = pd.read_csv(f)
+
+            parcel_cols = [
+                c for c in x.columns if norm(c) in lookup
+            ]
+
+            if len(parcel_cols) != n:
+                inventory.append({
+                    "file":rel,
+                    "status":"UNSUPPORTED_SCHEMA",
+                    "matched_parcels":len(parcel_cols)
+                })
+                continue
+
+            parcel_ids = [lookup[norm(c)] for c in parcel_cols]
+            assert len(set(parcel_ids)) == n
+
+            extra = [c for c in x.columns if c not in parcel_cols]
+
+            is_qc = any(k in f.name.lower() for k in [
+                "numdonors","maxdonorpresence"
+            ])
+
+            is_donor = "donor_level" in rel.lower()
+
+            if is_qc:
+                assert len(x) == 1
+                labels = [f.stem]
+                destination = qc_maps
+                kind = "donor_coverage"
+
+            elif len(extra) == 1:
+                assert x[extra[0]].notna().all()
+                labels = x[extra[0]].astype(str).tolist()
+                destination = donor_maps if is_donor else maps
+                kind = (
+                    "donor_specific_cellular_expression"
+                    if is_donor else
+                    "cellular_expression"
+                )
+
+            else:
+                inventory.append({
+                    "file":rel,
+                    "status":"LABEL_SCHEMA_REQUIRES_REVIEW",
+                    "extra_columns":str(extra)
+                })
+                continue
+
+            assert len(set(labels)) == len(labels)
+
+            batch = {}
+            batch_registry = []
+
+            for i,label in enumerate(labels):
+                key = f"{rel}::{label}"
+
+                v = pd.to_numeric(
+                    x.loc[i,parcel_cols], errors="raise"
+                ).to_numpy(dtype=float)
+
+                assert not np.isinf(v).any()
+
+                series = pd.Series(
+                    v,index=parcel_ids
+                ).reindex(ids)
+
+                batch[key] = series
+
+                batch_registry.append({
+                    "annotation":key,
+                    "cell_label":label,
+                    "source_file":rel,
+                    "measurement":kind,
+                    "finite_cortical_regions":int(
+                        series.iloc[:n].notna().sum()
+                    ),
+                    "finite_subcortical_regions":0,
+                    "status":"EXTRACTED_QC_PENDING"
+                })
+
+            destination.update(batch)
+            registry.extend(batch_registry)
+
+            inventory.append({
+                "file":rel,
+                "status":"EXTRACTED",
+                "annotations":len(batch),
+                "measurement":kind
+            })
+
+        except Exception as e:
+            inventory.append({
+                "file":rel,
+                "status":"FAILED",
+                "error":repr(e)
+            })
+
+    assert maps, "No aggregate cellular maps extracted"
+
+    for name,data in [
+        ("cellular_annotations",maps),
+        ("donor_specific_annotations",donor_maps),
+        ("donor_coverage",qc_maps)
+    ]:
+        pd.DataFrame(data,index=ids).to_csv(
+            out / f"{name}.tsv.gz",
+            sep="\t",compression="gzip"
+        )
+
+    pd.DataFrame(registry).to_csv(
+        out / "annotation_registry.tsv",sep="\t",index=False
+    )
+
+    pd.DataFrame(inventory).to_csv(
+        out / "source_inventory.tsv",sep="\t",index=False
+    )
+
+    report = {
+        "status":"ZHANG_EXTRACTION_QC_PENDING",
+        "atlas":args.atlas,
+        "aggregate_annotations":len(maps),
+        "donor_specific_annotations":len(donor_maps),
+        "donor_coverage_maps":len(qc_maps),
+        "files_extracted":sum(
+            r["status"]=="EXTRACTED" for r in inventory
+        ),
+        "files_requiring_review":sum(
+            r["status"]!="EXTRACTED" for r in inventory
+        ),
+        "parcel_matching":"explicit Schaefer17N labels",
+        "subcortical_imputation":False
+    }
+
+    (out/"extraction_qc.json").write_text(
+        json.dumps(report,indent=2)
+    )
+
+    print(json.dumps(report,indent=2))
+
+import sys as _zhang_sys
+if __name__ == "__main__" and "--zhang" in _zhang_sys.argv:
+    extract_zhang()
+    raise SystemExit(0)
+
+
+
+
 # PAK_MITOBRAIN_EXTRACTION
 def extract_spatial_biology():
     import argparse
