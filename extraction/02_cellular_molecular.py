@@ -1,5 +1,124 @@
 
 
+# HPA_QUANTITATIVE_PROTEOMICS
+def extract_hpa_mass_spectrometry(root):
+    import pandas as pd
+    import numpy as np
+    import json
+    from pathlib import Path
+
+    root = Path(root)
+    src = root / "sources/protein"
+    out = root / "cellular_molecular/hpa_mass_spectrometry"
+    out.mkdir(parents=True, exist_ok=True)
+
+    pattern = (
+        r"brain|cortex|cerebr|hippocamp|caudate|"
+        r"putamen|thalam|cerebell|amygdal|"
+        r"basal ganglia|spinal cord|pons|medulla|"
+        r"midbrain|substantia nigra|white matter"
+    )
+
+    reports = []
+
+    for filename in (
+        "ms_tissue.tsv",
+        "ms_tissue_sample_data.tsv"
+    ):
+        f = src / filename
+        assert f.is_file(), f
+
+        x = pd.read_csv(f, sep="\t", low_memory=False)
+
+        required = {"Gene", "Gene name", "Tissue", "Intensity"}
+        assert required.issubset(x.columns)
+
+        x = x[
+            x["Tissue"].str.contains(
+                pattern, case=False, na=False
+            )
+        ].copy()
+
+        assert len(x) > 0
+
+        x["Intensity"] = pd.to_numeric(
+            x["Intensity"], errors="coerce"
+        )
+
+        x.loc[
+            ~np.isfinite(x["Intensity"]), "Intensity"
+        ] = np.nan
+
+        name = f.stem
+
+        x.to_csv(
+            out / f"{name}_neural.tsv.gz",
+            sep="\t", index=False
+        )
+
+        index = ["Tissue"]
+
+        if "sample_name" in x.columns:
+            index.append("sample_name")
+
+        if "replicate_nr" in x.columns:
+            index.append("replicate_nr")
+
+        matrix = x.pivot_table(
+            index=index,
+            columns="Gene",
+            values="Intensity",
+            aggfunc="median"
+        )
+
+        matrix.to_csv(
+            out / f"{name}_matrix.tsv.gz",
+            sep="\t"
+        )
+
+        x[["Gene", "Gene name"]].drop_duplicates().to_csv(
+            out / f"{name}_gene_dictionary.tsv",
+            sep="\t", index=False
+        )
+
+        reports.append({
+            "source": filename,
+            "neural_records": len(x),
+            "finite_measurements": int(
+                x["Intensity"].notna().sum()
+            ),
+            "genes_with_measurements": matrix.shape[1],
+            "profiles": matrix.shape[0],
+            "tissues": sorted(x["Tissue"].unique().tolist())
+        })
+
+    report = {
+        "status": "PASS_HPA_MASS_SPECTROMETRY",
+        "spatial_status": "NATIVE_HPA_ANATOMY",
+        "missing_values_preserved": True,
+        "intensity_transformation": "none",
+        "datasets": reports
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__" and "--hpa-ms" in __import__("sys").argv:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hpa-ms", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+    extract_hpa_mass_spectrometry(args.root)
+    raise SystemExit(0)
+
+
+
+
 # HPA_NATIVE_PROTEIN_EXTRACTION
 def extract_hpa_protein():
     import argparse
