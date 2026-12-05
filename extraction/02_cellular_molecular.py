@@ -17,10 +17,10 @@ def extract_hpa_protein():
     out = root / "cellular_molecular/hpa_native"
     out.mkdir(parents=True, exist_ok=True)
 
-    files = sorted(source.rglob("normal_tissue.tsv"))
+    files = sorted(source.rglob("normal_ihc_data.tsv"))
 
     if not files:
-        files = sorted(source.rglob("normal_tissue.tsv.zip"))
+        files = sorted(source.rglob("normal_ihc_data.tsv.zip"))
 
     if len(files) != 1:
         raise RuntimeError(
