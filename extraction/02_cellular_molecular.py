@@ -1,6 +1,134 @@
 #!/usr/bin/env python3
 
 
+def extract_allen_populations(root):
+    from pathlib import Path
+    import pandas as pd
+    import json
+
+    root = Path(root)
+    src = root / "sources/allen_cells"
+    out = root / "cellular_molecular/allen_native"
+    out.mkdir(parents=True, exist_ok=True)
+
+    files = list(src.rglob("cell_metadata.csv"))
+    assert len(files) == 1, files
+
+    cols = [
+        "donor_label",
+        "region_of_interest_label",
+        "anatomical_division_label",
+        "cluster_alias"
+    ]
+
+    parts = []
+    total = 0
+
+    for chunk in pd.read_csv(
+        files[0], usecols=cols, chunksize=250000
+    ):
+        total += len(chunk)
+
+        counts = (
+            chunk.groupby(cols, dropna=False)
+            .size()
+            .rename("n_nuclei")
+            .reset_index()
+        )
+        parts.append(counts)
+        print("Processed nuclei:", total, flush=True)
+
+    counts = (
+        pd.concat(parts, ignore_index=True)
+        .groupby(cols, dropna=False)["n_nuclei"]
+        .sum()
+        .reset_index()
+    )
+
+    assert counts.n_nuclei.sum() == total
+
+    counts.to_csv(
+        out / "donor_region_cluster_counts.tsv",
+        sep="\t", index=False
+    )
+
+    for region in [
+        "region_of_interest_label",
+        "anatomical_division_label"
+    ]:
+        valid = counts.dropna(
+            subset=[region, "donor_label", "cluster_alias"]
+        )
+
+        grouped = (
+            valid.groupby([
+                "donor_label", region, "cluster_alias"
+            ])["n_nuclei"].sum()
+        )
+
+        wide = grouped.unstack(
+            "cluster_alias", fill_value=0
+        )
+
+        fractions = wide.div(
+            wide.sum(axis=1), axis=0
+        )
+
+        fractions.to_csv(
+            out / f"{region}_donor_fractions.tsv",
+            sep="\t"
+        )
+
+        pooled = fractions.groupby(level=region).mean()
+        pooled.to_csv(
+            out / f"{region}_mean_fractions.tsv",
+            sep="\t"
+        )
+
+        fractions.groupby(level=region).size().to_csv(
+            out / f"{region}_donor_coverage.tsv",
+            sep="\t", header=["n_donors"]
+        )
+
+    qc = {
+        "status": "PASS_ALLEN_NATIVE_CLUSTER_EXTRACTION",
+        "n_nuclei": int(total),
+        "n_donors": int(counts.donor_label.nunique()),
+        "n_clusters": int(counts.cluster_alias.nunique()),
+        "n_regions": int(
+            counts.region_of_interest_label.nunique()
+        ),
+        "n_divisions": int(
+            counts.anatomical_division_label.nunique()
+        ),
+        "measurement": "sampled nucleus fractions",
+        "aggregation": "equal donor weighting",
+        "taxonomy_mapping": "pending validated taxonomy join",
+        "spatial_harmonization": "pending"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+    print(json.dumps(qc, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--allen-extract" in sys.argv:
+        import argparse
+
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--allen-extract", action="store_true")
+        ap.add_argument("--root", required=True)
+        args = ap.parse_args()
+
+        extract_allen_populations(args.root)
+        sys.exit(0)
+
+
+
 def extract_neuromaps_inventory(root):
     import json
     from pathlib import Path
