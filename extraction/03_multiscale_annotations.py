@@ -1,5 +1,155 @@
 
 
+# BIGBRAIN_HISTOLOGY_EXTRACTION
+def extract_bigbrain():
+    import argparse
+    import json
+    from pathlib import Path
+
+    import nibabel as nib
+    import numpy as np
+    import pandas as pd
+    from nibabel.freesurfer.io import read_annot, read_morph_data
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bigbrain", action="store_true")
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, choices=[116,416], required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas - 16
+
+    source = (
+        root / "sources/cytoarchitecture/BigBrain_measurements"
+        / "BBW_BigData/spaces/tpl-fsaverage"
+    )
+
+    refs = root / "sources/schaefer_reference/surface"
+
+    meta = pd.read_csv(
+        Path(args.base) / "atlases/custom"
+        / f"atlas_schaefer{n}-17N_TianS1-16_merged"
+        / "atlas_metadata.csv"
+    )
+
+    id_col = next(
+        c for c in ["roi","node_index","region_id","id"]
+        if c in meta.columns
+    )
+
+    def norm(x):
+        return "".join(c for c in str(x).lower() if c.isalnum())
+
+    lookup = dict(zip(meta["label"].map(norm), meta[id_col]))
+
+    features = {
+        **{f"layer{i}": f"layer{i}.shape.gii" for i in range(1,7)},
+        **{f"histological_gradient{i}": f"Hist_G{i}.shape.gii"
+           for i in range(1,3)},
+        **{f"microstructural_gradient{i}": f"Micro_G{i}.curv"
+           for i in range(1,3)},
+        **{f"functional_gradient{i}": f"Func_G{i}.curv"
+           for i in range(1,4)}
+    }
+
+    ids = np.arange(1,args.atlas+1)
+    values = pd.DataFrame(index=ids, columns=list(features), dtype=float)
+    coverage = values.copy()
+    registry = []
+    mapped = set()
+
+    for hemi, short in [("L","lh"),("R","rh")]:
+        annot = refs / (
+            f"{short}.Schaefer2018_{n}Parcels_17Networks_order.annot"
+        )
+
+        labels, _, names = read_annot(str(annot))
+
+        parcels = {}
+        for j, name in enumerate(names):
+            key = norm(name.decode())
+            if key not in lookup:
+                continue
+            rid = int(lookup[key])
+            assert rid <= n
+            assert rid not in mapped
+            mapped.add(rid)
+            parcels[rid] = labels == j
+
+        for feature, suffix in features.items():
+            f = source / (
+                f"tpl-fsaverage_hemi-{hemi}_den-164k_desc-{suffix}"
+            )
+
+            assert f.is_file(), f
+
+            if f.suffix == ".curv":
+                data = read_morph_data(str(f))
+            else:
+                data = np.asarray(nib.load(str(f)).agg_data()).squeeze()
+
+            assert data.shape == labels.shape, (f, data.shape, labels.shape)
+
+            for rid, mask in parcels.items():
+                v = data[mask]
+                valid = np.isfinite(v)
+
+                if feature.startswith("layer"):
+                    valid &= v > 0
+
+                coverage.loc[rid,feature] = valid.mean()
+
+                if valid.any():
+                    values.loc[rid,feature] = v[valid].mean()
+
+            registry.append({
+                "annotation": feature,
+                "hemisphere": hemi,
+                "source_file": str(f),
+                "space": "fsaverage164k",
+                "status": "EXTRACTED_QC_PENDING"
+            })
+
+    assert mapped == set(range(1,n+1)), (
+        "Unmatched parcels", sorted(set(range(1,n+1))-mapped)
+    )
+
+    assert values.loc[n+1:].isna().all().all()
+
+    out = root / "multiscale" / f"atlas{args.atlas}_bigbrain"
+    out.mkdir(parents=True, exist_ok=True)
+
+    values.index.name = "region_id"
+    coverage.index.name = "region_id"
+
+    values.to_csv(out/"annotations.tsv", sep="\t")
+    coverage.to_csv(out/"vertex_coverage.tsv", sep="\t")
+    pd.DataFrame(registry).to_csv(
+        out/"annotation_registry.tsv", sep="\t", index=False
+    )
+
+    qc = {
+        "status": "BIGBRAIN_EXTRACTION_QC_PENDING",
+        "atlas": args.atlas,
+        "annotations": len(features),
+        "matched_cortical_parcels": len(mapped),
+        "subcortical_imputation": False,
+        "finite_regions": values.notna().sum().to_dict()
+    }
+
+    (out/"extraction_qc.json").write_text(json.dumps(qc,indent=2))
+    print(json.dumps(qc,indent=2))
+
+
+if __name__ == "__main__" and "--bigbrain" in __import__("sys").argv:
+    extract_bigbrain()
+    raise SystemExit(0)
+
+
+
+
 # BIGBRAIN_LAMINAR_DERIVATIVES
 def extract_laminar_derivatives():
     import argparse
