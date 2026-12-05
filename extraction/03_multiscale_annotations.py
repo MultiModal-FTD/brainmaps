@@ -1,5 +1,178 @@
 
 
+# BIGBRAIN_LAMINAR_DERIVATIVES
+def extract_laminar_derivatives():
+    import argparse
+    import json
+    import re
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+    import nibabel as nib
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--laminar", action="store_true")
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas
+    c = n - 16
+    assert c in (100, 400)
+
+    src = root / "sources/cytoarchitecture/BigBrain_measurements"
+    ref = root / "sources/schaefer_reference/surface"
+    out = root / f"multiscale/atlas{n}_laminar"
+    out.mkdir(parents=True, exist_ok=True)
+
+    atlas_name = f"atlas_schaefer{c}-17N_TianS1-16_merged"
+
+    meta = pd.read_csv(
+        Path(args.base) / "atlases/custom"
+        / atlas_name / "atlas_metadata.csv"
+    )
+
+    id_col = next(
+        k for k in ("roi", "node_index", "region_id", "id")
+        if k in meta.columns
+    )
+
+    def norm(x):
+        return re.sub(r"[^a-z0-9]", "", str(x).lower())
+
+    lookup = {
+        norm(row["label"]): int(row[id_col])
+        for _, row in meta.iterrows()
+    }
+
+    records = []
+    coverage = []
+
+    for hemi, short in (("L", "lh"), ("R", "rh")):
+        layers = []
+
+        for layer in range(1, 7):
+            files = list(src.rglob(
+                f"tpl-fsaverage_hemi-{hemi}_den-164k_"
+                f"desc-layer{layer}.shape.gii"
+            ))
+            assert len(files) == 1, files
+
+            img = nib.load(files[0])
+            x = np.asarray(img.darrays[0].data, dtype=float)
+            assert x.size == 163842
+            layers.append(x)
+
+        X = np.column_stack(layers)
+
+        valid = (
+            np.isfinite(X).all(axis=1)
+            & (X > 0).all(axis=1)
+        )
+
+        X[~valid] = np.nan
+
+        total = X.sum(axis=1)
+        relative = X / total[:, None]
+        supra = X[:, 1] + X[:, 2]
+        infra = X[:, 4] + X[:, 5]
+
+        features = {
+            "total_laminar_measure": total,
+            "supragranular_L2_L3": supra,
+            "infragranular_L5_L6": infra,
+            "supra_infra_ratio": supra / infra,
+            "relative_supragranular": supra / total,
+            "relative_infragranular": infra / total,
+            "laminar_entropy": (
+                -np.sum(relative * np.log(relative), axis=1)
+                / np.log(6)
+            ),
+            "laminar_variability": X.std(axis=1),
+            "L3_L5_ratio": X[:, 2] / X[:, 4],
+            "L4_L5_ratio": X[:, 3] / X[:, 4],
+            "L5_L6_ratio": X[:, 4] / X[:, 5]
+        }
+
+        for i in range(6):
+            features[f"relative_layer{i+1}"] = relative[:, i]
+
+        labels, _, names = nib.freesurfer.read_annot(
+            ref / f"{short}.Schaefer2018_{c}Parcels_17Networks_order.annot"
+        )
+
+        assert len(labels) == len(X)
+
+        for i, name in enumerate(names):
+            name = name.decode()
+
+            if norm(name) not in lookup:
+                continue
+
+            rid = lookup[norm(name)]
+            mask = labels == i
+
+            assert 1 <= rid <= c
+            assert mask.any()
+
+            row = {"region_id": rid}
+
+            for key, values in features.items():
+                v = values[mask]
+                v = v[np.isfinite(v)]
+                row[key] = v.mean() if len(v) else np.nan
+
+            records.append(row)
+
+            coverage.append({
+                "region_id": rid,
+                "hemisphere": hemi,
+                "total_vertices": int(mask.sum()),
+                "valid_vertices": int((mask & valid).sum()),
+                "coverage": float(valid[mask].mean())
+            })
+
+    df = pd.DataFrame(records).set_index("region_id")
+
+    assert df.index.is_unique
+    assert set(df.index) == set(range(1, c + 1))
+
+    df = df.reindex(range(1, n + 1))
+    df.to_csv(out / "annotations.tsv", sep="\t")
+
+    pd.DataFrame(coverage).to_csv(
+        out / "vertex_coverage.tsv", sep="\t", index=False
+    )
+
+    report = {
+        "status": "LAMINAR_EXTRACTION_QC_PENDING",
+        "atlas": n,
+        "annotations": df.shape[1],
+        "cortical_regions": c,
+        "subcortical_values": "not available",
+        "aggregation": "vertexwise derivation then parcel mean",
+        "source": "BigBrainWarp original fsaverage164k layers",
+        "source_units": "pending documentary verification",
+        "validity_mask": "all six layers finite and positive",
+        "finite_regions": df.notna().sum().to_dict()
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__" and "--laminar" in __import__("sys").argv:
+    extract_laminar_derivatives()
+    raise SystemExit(0)
+
+
+
+
 # BIGBRAIN_HISTOLOGICAL_EXTRACTION
 
 def extract_bigbrain():
