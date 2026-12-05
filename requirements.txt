@@ -1,0 +1,10 @@
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.3
+nibabel==5.4.2
+nilearn==0.14.0
+neuromaps==0.0.7
+netneurotools==0.2.5
+PyYAML==6.0.3
+statsmodels==0.14.6
+scikit-learn==1.8.0
