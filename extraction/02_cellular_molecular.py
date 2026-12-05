@@ -1,3 +1,137 @@
+
+
+# ALLEN_HIERARCHICAL_PROFILES
+def extract_allen_hierarchy():
+    import argparse
+    import json
+    from pathlib import Path
+    import pandas as pd
+    import numpy as np
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--allen-hierarchy", action="store_true")
+    parser.add_argument("--root", required=True)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    native = root / "cellular_molecular" / "allen_native"
+    out = root / "cellular_molecular" / "allen_hierarchy"
+    out.mkdir(parents=True, exist_ok=True)
+
+    src = root / "sources" / "allen_cells"
+
+    files = list(src.rglob(
+        "cluster_to_cluster_annotation_membership.csv"
+    ))
+    assert len(files) == 1, files
+
+    membership = pd.read_csv(files[0])
+    counts = pd.read_csv(
+        native / "donor_region_cluster_counts.tsv",
+        sep="\t"
+    )
+
+    donor_files = list(src.rglob("donor.csv"))
+    assert len(donor_files) == 1
+    donors = pd.read_csv(donor_files[0])
+
+    assert donors.donor_species.eq("NCBITaxon:9606").all()
+    assert set(counts.donor_label.dropna()).issubset(
+        set(donors.donor_label)
+    )
+
+    level_col = "cluster_annotation_term_set_name"
+    id_col = "cluster_annotation_term_label"
+    name_col = "cluster_annotation_term_name"
+
+    report = {
+        "species": "Homo sapiens",
+        "n_donors": int(donors.donor_label.nunique()),
+        "levels": {},
+        "measurement": "Donor-balanced sampled nucleus fractions"
+    }
+
+    for level in ["supercluster", "cluster", "subcluster"]:
+        m = membership.loc[
+            membership[level_col] == level,
+            ["cluster_alias", id_col, name_col]
+        ].drop_duplicates()
+
+        assert not m.cluster_alias.duplicated().any()
+        assert set(counts.cluster_alias.dropna()).issubset(
+            set(m.cluster_alias)
+        )
+
+        x = counts.merge(
+            m, on="cluster_alias",
+            how="left", validate="many_to_one"
+        )
+
+        folder = out / level
+        folder.mkdir(exist_ok=True)
+
+        m.to_csv(
+            folder / "taxonomy_membership.tsv",
+            sep="\t", index=False
+        )
+
+        for region in [
+            "region_of_interest_label",
+            "anatomical_division_label"
+        ]:
+            valid = x.dropna(
+                subset=[region, "donor_label", id_col]
+            )
+
+            wide = valid.groupby([
+                "donor_label", region, id_col
+            ])["n_nuclei"].sum().unstack(
+                fill_value=0
+            )
+
+            fractions = wide.div(wide.sum(axis=1), axis=0)
+
+            assert np.allclose(fractions.sum(axis=1), 1)
+
+            pooled = fractions.groupby(level=region).mean()
+            coverage = fractions.groupby(level=region).size()
+
+            wide.to_csv(
+                folder / f"{region}_counts.tsv", sep="\t"
+            )
+            fractions.to_csv(
+                folder / f"{region}_donor_fractions.tsv", sep="\t"
+            )
+            pooled.to_csv(
+                folder / f"{region}_mean_fractions.tsv", sep="\t"
+            )
+            coverage.to_csv(
+                folder / f"{region}_donor_coverage.tsv",
+                sep="\t", header=["n_donors"]
+            )
+
+        report["levels"][level] = {
+            "n_cell_types": int(m[id_col].nunique()),
+            "n_mapped_aliases": int(m.cluster_alias.nunique())
+        }
+
+    report["status"] = "PASS_ALLEN_HIERARCHICAL_EXTRACTION"
+    report["spatial_status"] = "NATIVE_ANATOMY"
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _hierarchy_sys
+    if "--allen-hierarchy" in _hierarchy_sys.argv:
+        extract_allen_hierarchy()
+        raise SystemExit(0)
+
+
 #!/usr/bin/env python3
 
 
