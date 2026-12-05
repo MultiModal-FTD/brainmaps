@@ -1,0 +1,607 @@
+worksheet	excel_row	Biological category	Annotation label	Full target / feature	What it indicates	Measurement / derivation	Source name	Source URL	extraction_status
+gene_vulnerability	2	gene_vulnerability	MAPT	microtubule associated protein tau	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	3	gene_vulnerability	GRN	granulin precursor	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	4	gene_vulnerability	C9orf72	C9orf72-SMCR8 complex subunit	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	5	gene_vulnerability	TMEM106B	transmembrane protein 106B	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	6	gene_vulnerability	TBK1	TANK binding kinase 1	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	7	gene_vulnerability	VCP	valosin containing protein	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	8	gene_vulnerability	CHMP2B	charged multivesicular body protein 2B	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	9	gene_vulnerability	TARDBP	TAR DNA binding protein	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	10	gene_vulnerability	FUS	FUS RNA binding protein	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	11	gene_vulnerability	SOD1	superoxide dismutase 1	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	12	gene_vulnerability	OPTN	optineurin	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	13	gene_vulnerability	UBQLN2	ubiquilin 2	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	14	gene_vulnerability	SQSTM1	sequestosome 1	FTD ALS susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	15	gene_vulnerability	APOE	apolipoprotein E	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	16	gene_vulnerability	TREM2	triggering receptor expressed on myeloid cells 2	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	17	gene_vulnerability	SNCA	synuclein alpha	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	18	gene_vulnerability	APP	amyloid beta precursor protein	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	19	gene_vulnerability	PSEN1	presenilin 1	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	20	gene_vulnerability	LRRK2	leucine rich repeat kinase 2	Other susceptibility	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	21	gene_vulnerability	STMN2	Pending HGNC name resolution	RNA homeostasis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	22	gene_vulnerability	UNC13A	Pending HGNC name resolution	RNA homeostasis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	23	gene_vulnerability	HNRNPA1	Pending HGNC name resolution	RNA homeostasis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	24	gene_vulnerability	HNRNPA2B1	Pending HGNC name resolution	RNA homeostasis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	25	gene_vulnerability	TIA1	Pending HGNC name resolution	RNA homeostasis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	26	gene_vulnerability	TFEB	transcription factor EB	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	27	gene_vulnerability	TFE3	Pending HGNC name resolution	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	28	gene_vulnerability	GBA1	glucosylceramidase beta 1	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	29	gene_vulnerability	CTSD	cathepsin D	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	30	gene_vulnerability	LAMP1	lysosomal associated membrane protein 1	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	31	gene_vulnerability	LAMP2	lysosomal associated membrane protein 2	Lysosomal function	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	32	gene_vulnerability	ATG5	Pending HGNC name resolution	Autophagy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	33	gene_vulnerability	ATG7	Pending HGNC name resolution	Autophagy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	34	gene_vulnerability	BECN1	Pending HGNC name resolution	Autophagy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	35	gene_vulnerability	MAP1LC3B	Pending HGNC name resolution	Autophagy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	36	gene_vulnerability	TYROBP	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	37	gene_vulnerability	CX3CR1	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	38	gene_vulnerability	IL10	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	39	gene_vulnerability	NLRP3	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	40	gene_vulnerability	C1QA	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	41	gene_vulnerability	C1QB	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_vulnerability	42	gene_vulnerability	C3	Pending HGNC name resolution	Inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	2	gene_resilience	TNF	tumor necrosis factor	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	3	gene_resilience	ARC	activity regulated cytoskeleton associated protein	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	4	gene_resilience	GRIA1	Pending HGNC name resolution	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	5	gene_resilience	GRIA2	Pending HGNC name resolution	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	6	gene_resilience	BDNF	brain derived neurotrophic factor	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	7	gene_resilience	NTRK2	neurotrophic receptor tyrosine kinase 2	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	8	gene_resilience	CREB1	Pending HGNC name resolution	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	9	gene_resilience	NPAS4	Pending HGNC name resolution	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	10	gene_resilience	EGR1	Pending HGNC name resolution	Homeostatic plasticity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	11	gene_resilience	SLC1A2	Pending HGNC name resolution	Glial support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	12	gene_resilience	SLC1A3	Pending HGNC name resolution	Glial support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	13	gene_resilience	GLUL	Pending HGNC name resolution	Glial support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	14	gene_resilience	AQP4	Pending HGNC name resolution	Glial support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	15	gene_resilience	APOE	apolipoprotein E	Glial support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	16	gene_resilience	SNAP25	Pending HGNC name resolution	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	17	gene_resilience	SYT1	Pending HGNC name resolution	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	18	gene_resilience	SV2A	synaptic vesicle glycoprotein 2A	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	19	gene_resilience	DLG4	Pending HGNC name resolution	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	20	gene_resilience	SYN1	Pending HGNC name resolution	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	21	gene_resilience	CAMK2A	Pending HGNC name resolution	Synaptic maintenance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	22	gene_resilience	NFE2L2	NFE2 like bZIP transcription factor 2	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	23	gene_resilience	KEAP1	kelch like ECH associated protein 1	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	24	gene_resilience	SOD1	superoxide dismutase 1	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	25	gene_resilience	SOD2	superoxide dismutase 2	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	26	gene_resilience	GPX4	glutathione peroxidase 4	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	27	gene_resilience	CAT	catalase	Oxidative stress	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	28	gene_resilience	PPARGC1A	Pending HGNC name resolution	Mitochondria	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	29	gene_resilience	PINK1	Pending HGNC name resolution	Mitochondria	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	30	gene_resilience	PRKN	Pending HGNC name resolution	Mitochondria	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	31	gene_resilience	TFAM	transcription factor A, mitochondrial	Mitochondria	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	32	gene_resilience	SIRT3	sirtuin 3	Mitochondria	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	33	gene_resilience	SIRT1	sirtuin 1	DNA repair	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	34	gene_resilience	PARP1	Pending HGNC name resolution	DNA repair	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	35	gene_resilience	ATM	Pending HGNC name resolution	DNA repair	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	36	gene_resilience	XRCC1	Pending HGNC name resolution	DNA repair	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	37	gene_resilience	OGG1	Pending HGNC name resolution	DNA repair	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	38	gene_resilience	GDNF	glial cell derived neurotrophic factor	Neurotrophic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	39	gene_resilience	NGF	nerve growth factor	Neurotrophic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	40	gene_resilience	IGF1	insulin like growth factor 1	Neurotrophic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	41	gene_resilience	HSPA1A	Pending HGNC name resolution	Chaperones	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	42	gene_resilience	HSPA8	Pending HGNC name resolution	Chaperones	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	43	gene_resilience	HSP90AA1	Pending HGNC name resolution	Chaperones	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	44	gene_resilience	DNAJB1	Pending HGNC name resolution	Chaperones	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	45	gene_resilience	HSPB1	Pending HGNC name resolution	Chaperones	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	46	gene_resilience	FOXO3	forkhead box O3	Longevity pathways	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	47	gene_resilience	KL	klotho	Longevity pathways	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	48	gene_resilience	MTOR	mechanistic target of rapamycin kinase	Longevity pathways	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	49	gene_resilience	SLC16A1	Pending HGNC name resolution	Metabolic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	50	gene_resilience	SLC16A7	Pending HGNC name resolution	Metabolic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	51	gene_resilience	SLC2A1	Pending HGNC name resolution	Metabolic support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	52	gene_resilience	MMP9	Pending HGNC name resolution	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	53	gene_resilience	TIMP1	Pending HGNC name resolution	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	54	gene_resilience	GAP43	growth associated protein 43	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	55	gene_resilience	RTN4	Pending HGNC name resolution	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	56	gene_resilience	RTN4R	Pending HGNC name resolution	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_resilience	57	gene_resilience	PTEN	Pending HGNC name resolution	Remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	2	gene_neurodevelopment	SOX2	SRY-box transcription factor 2	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	3	gene_neurodevelopment	PAX6	paired box 6	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	4	gene_neurodevelopment	EOMES	eomesodermin	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	5	gene_neurodevelopment	TBR1	T-box brain transcription factor 1	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	6	gene_neurodevelopment	NEUROD1	neuronal differentiation 1	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	7	gene_neurodevelopment	NEUROD2	neuronal differentiation 2	Progenitors and differentiation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	8	gene_neurodevelopment	CHD8	chromodomain helicase DNA binding protein 8	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	9	gene_neurodevelopment	SHANK3	SH3 and multiple ankyrin repeat domains 3	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	10	gene_neurodevelopment	SYNGAP1	synaptic Ras GTPase activating protein 1	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	11	gene_neurodevelopment	SCN2A	sodium voltage-gated channel alpha subunit 2	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	12	gene_neurodevelopment	ADNP	activity dependent neuroprotector homeobox	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	13	gene_neurodevelopment	NRXN1	neurexin 1	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	14	gene_neurodevelopment	NLGN3	neuroligin 3	Autism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	15	gene_neurodevelopment	SLC6A3	solute carrier family 6 member 3	ADHD	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	16	gene_neurodevelopment	DRD4	dopamine receptor D4	ADHD	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	17	gene_neurodevelopment	FOXP2	forkhead box P2	ADHD	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	18	gene_neurodevelopment	DUSP6	dual specificity phosphatase 6	ADHD	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	19	gene_neurodevelopment	SORCS3	sortilin related VPS10 domain containing receptor 3	ADHD	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	20	gene_neurodevelopment	DCDC2	doublecortin domain containing 2	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	21	gene_neurodevelopment	KIAA0319	KIAA0319	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	22	gene_neurodevelopment	KIAA0319L	KIAA0319 like	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	23	gene_neurodevelopment	DNAAF4	dynein axonemal assembly factor 4	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	24	gene_neurodevelopment	ROBO1	roundabout guidance receptor 1	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	25	gene_neurodevelopment	CNTNAP2	contactin associated protein 2	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	26	gene_neurodevelopment	CYP19A1	cytochrome P450 family 19 subfamily A member 1	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	27	gene_neurodevelopment	DIP2A	disco interacting protein 2 homolog A	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	28	gene_neurodevelopment	PCNT	pericentrin	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	29	gene_neurodevelopment	MRPL19	mitochondrial ribosomal protein L19	Dyslexia historical candidates	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	30	gene_neurodevelopment	ATP2C2	ATPase secretory pathway Ca2+ transporting 2	Language disorders	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	31	gene_neurodevelopment	CMIP	c-Maf inducing protein	Language disorders	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	32	gene_neurodevelopment	FMR1	fragile X messenger ribonucleoprotein 1	Intellectual disability	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	33	gene_neurodevelopment	MECP2	methyl-CpG binding protein 2	Intellectual disability	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	34	gene_neurodevelopment	ARID1B	Pending HGNC name resolution	Intellectual disability	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	35	gene_neurodevelopment	SETD5	Pending HGNC name resolution	Intellectual disability	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	36	gene_neurodevelopment	DYRK1A	Pending HGNC name resolution	Intellectual disability	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	37	gene_neurodevelopment	SCN1A	Pending HGNC name resolution	Developmental epilepsy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	38	gene_neurodevelopment	SCN8A	Pending HGNC name resolution	Developmental epilepsy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	39	gene_neurodevelopment	STXBP1	Pending HGNC name resolution	Developmental epilepsy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	40	gene_neurodevelopment	KCNQ2	Pending HGNC name resolution	Developmental epilepsy	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	41	gene_neurodevelopment	DCX	Pending HGNC name resolution	Migration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	42	gene_neurodevelopment	PAFAH1B1	Pending HGNC name resolution	Migration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	43	gene_neurodevelopment	RELN	Pending HGNC name resolution	Migration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	44	gene_neurodevelopment	DAB1	Pending HGNC name resolution	Migration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	45	gene_neurodevelopment	FLNA	Pending HGNC name resolution	Migration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	46	gene_neurodevelopment	BCL11B	Pending HGNC name resolution	Laminar specification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	47	gene_neurodevelopment	FEZF2	Pending HGNC name resolution	Laminar specification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	48	gene_neurodevelopment	SATB2	Pending HGNC name resolution	Laminar specification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	49	gene_neurodevelopment	CUX1	Pending HGNC name resolution	Laminar specification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	50	gene_neurodevelopment	CUX2	Pending HGNC name resolution	Laminar specification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	51	gene_neurodevelopment	SHANK1	Pending HGNC name resolution	Synaptogenesis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	52	gene_neurodevelopment	SHANK2	Pending HGNC name resolution	Synaptogenesis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	53	gene_neurodevelopment	NLGN1	Pending HGNC name resolution	Synaptogenesis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	54	gene_neurodevelopment	DLG4	Pending HGNC name resolution	Synaptogenesis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	55	gene_neurodevelopment	C1QA	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	56	gene_neurodevelopment	C1QB	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	57	gene_neurodevelopment	C1QC	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	58	gene_neurodevelopment	C3	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	59	gene_neurodevelopment	ITGAM	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neurodevelopment	60	gene_neurodevelopment	ITGB2	Pending HGNC name resolution	Pruning	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	2	gene_network_integrity	ROBO1	roundabout guidance receptor 1	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	3	gene_network_integrity	ROBO2	roundabout guidance receptor 2	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	4	gene_network_integrity	SLIT1	Pending HGNC name resolution	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	5	gene_network_integrity	SLIT2	Pending HGNC name resolution	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	6	gene_network_integrity	DCC	Pending HGNC name resolution	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	7	gene_network_integrity	NTN1	Pending HGNC name resolution	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	8	gene_network_integrity	SEMA3A	Pending HGNC name resolution	Axonal guidance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	9	gene_network_integrity	GAP43	growth associated protein 43	Axonal branching	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	10	gene_network_integrity	BDNF	brain derived neurotrophic factor	Axonal branching	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	11	gene_network_integrity	NTRK2	neurotrophic receptor tyrosine kinase 2	Axonal branching	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	12	gene_network_integrity	RAC1	Pending HGNC name resolution	Axonal branching	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	13	gene_network_integrity	CDC42	Pending HGNC name resolution	Axonal branching	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	14	gene_network_integrity	MAPT	microtubule associated protein tau	Cytoskeleton	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	15	gene_network_integrity	NEFL	Pending HGNC name resolution	Cytoskeleton	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	16	gene_network_integrity	NEFM	Pending HGNC name resolution	Cytoskeleton	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	17	gene_network_integrity	NEFH	Pending HGNC name resolution	Cytoskeleton	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	18	gene_network_integrity	TUBA1A	Pending HGNC name resolution	Cytoskeleton	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	19	gene_network_integrity	KIF5A	Pending HGNC name resolution	Axonal transport	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	20	gene_network_integrity	KIF1A	Pending HGNC name resolution	Axonal transport	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	21	gene_network_integrity	DYNC1H1	Pending HGNC name resolution	Axonal transport	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	22	gene_network_integrity	MBP	myelin basic protein	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	23	gene_network_integrity	PLP1	proteolipid protein 1	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	24	gene_network_integrity	MAG	myelin associated glycoprotein	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	25	gene_network_integrity	MOG	myelin oligodendrocyte glycoprotein	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	26	gene_network_integrity	MYRF	myelin regulatory factor	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	27	gene_network_integrity	OLIG2	oligodendrocyte transcription factor 2	Myelination	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	28	gene_network_integrity	SARM1	sterile alpha and TIR motif containing 1	Axonal degeneration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	29	gene_network_integrity	NMNAT2	nicotinamide nucleotide adenylyltransferase 2	Axonal degeneration	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	30	gene_network_integrity	NCAM1	Pending HGNC name resolution	Adhesion	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	31	gene_network_integrity	L1CAM	Pending HGNC name resolution	Adhesion	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	32	gene_network_integrity	NRXN1	neurexin 1	Adhesion	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	33	gene_network_integrity	NLGN1	Pending HGNC name resolution	Adhesion	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	34	gene_network_integrity	CNTNAP2	contactin associated protein 2	Adhesion	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	35	gene_network_integrity	ACAN	Pending HGNC name resolution	Extracellular matrix	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	36	gene_network_integrity	BCAN	Pending HGNC name resolution	Extracellular matrix	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	37	gene_network_integrity	TNC	Pending HGNC name resolution	Extracellular matrix	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_integrity	38	gene_network_integrity	HAPLN1	Pending HGNC name resolution	Extracellular matrix	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	2	gene_network_dynamics	GRIN1	Pending HGNC name resolution	Excitation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	3	gene_network_dynamics	GRIN2A	Pending HGNC name resolution	Excitation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	4	gene_network_dynamics	GRIN2B	glutamate ionotropic receptor NMDA type subunit 2B	Excitation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	5	gene_network_dynamics	GRIA1	Pending HGNC name resolution	Excitation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	6	gene_network_dynamics	GRIA2	Pending HGNC name resolution	Excitation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	7	gene_network_dynamics	GABRA1	Pending HGNC name resolution	Inhibition	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	8	gene_network_dynamics	GABRA5	Pending HGNC name resolution	Inhibition	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	9	gene_network_dynamics	GABRB2	Pending HGNC name resolution	Inhibition	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	10	gene_network_dynamics	GABBR1	Pending HGNC name resolution	Inhibition	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	11	gene_network_dynamics	SCN1A	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	12	gene_network_dynamics	SCN2A	sodium voltage-gated channel alpha subunit 2	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	13	gene_network_dynamics	SCN8A	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	14	gene_network_dynamics	KCNQ2	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	15	gene_network_dynamics	KCNQ3	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	16	gene_network_dynamics	KCNC1	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	17	gene_network_dynamics	KCNC2	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	18	gene_network_dynamics	CACNA1A	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	19	gene_network_dynamics	CACNA1C	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	20	gene_network_dynamics	CACNA1D	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	21	gene_network_dynamics	HCN1	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	22	gene_network_dynamics	HCN2	Pending HGNC name resolution	Ion channels	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	23	gene_network_dynamics	SLC12A5	Pending HGNC name resolution	Chloride and coupling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	24	gene_network_dynamics	SLC12A2	Pending HGNC name resolution	Chloride and coupling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	25	gene_network_dynamics	GJD2	Pending HGNC name resolution	Chloride and coupling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	26	gene_network_dynamics	GJA1	Pending HGNC name resolution	Chloride and coupling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	27	gene_network_dynamics	CAMK2A	Pending HGNC name resolution	Calcium signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	28	gene_network_dynamics	CALM1	Pending HGNC name resolution	Calcium signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_network_dynamics	29	gene_network_dynamics	ATP2B2	Pending HGNC name resolution	Calcium signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	2	gene_propagation	MAPT	microtubule associated protein tau	Protein aggregation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	3	gene_propagation	TARDBP	TAR DNA binding protein	Protein aggregation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	4	gene_propagation	FUS	FUS RNA binding protein	Protein aggregation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	5	gene_propagation	SNCA	synuclein alpha	Protein aggregation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	6	gene_propagation	LRP1	LDL receptor related protein 1	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	7	gene_propagation	SDC1	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	8	gene_propagation	SDC3	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	9	gene_propagation	RAB27A	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	10	gene_propagation	RAB27B	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	11	gene_propagation	SMPD3	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	12	gene_propagation	PDCD6IP	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	13	gene_propagation	RAB5A	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	14	gene_propagation	RAB7A	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	15	gene_propagation	VPS35	Pending HGNC name resolution	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_propagation	16	gene_propagation	CHMP2B	charged multivesicular body protein 2B	Uptake and trafficking	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	2	gene_neuroinflammation	TMEM119	TMEM119	Microglial identity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	3	gene_neuroinflammation	P2RY12	P2RY12	Microglial identity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	4	gene_neuroinflammation	CX3CR1	CX3CR1	Microglial identity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	5	gene_neuroinflammation	AIF1	AIF1	Microglial identity	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	6	gene_neuroinflammation	C1QA	C1QA	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	7	gene_neuroinflammation	C1QB	C1QB	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	8	gene_neuroinflammation	C1QC	C1QC	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	9	gene_neuroinflammation	C3	C3	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	10	gene_neuroinflammation	C4A	C4A	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	11	gene_neuroinflammation	C4B	C4B	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	12	gene_neuroinflammation	ITGAM	ITGAM	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	13	gene_neuroinflammation	ITGB2	ITGB2	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	14	gene_neuroinflammation	C3AR1	C3AR1	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	15	gene_neuroinflammation	C5AR1	C5AR1	Complement	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	16	gene_neuroinflammation	NLRP3	NLRP3	Inflammasome	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	17	gene_neuroinflammation	PYCARD	PYCARD	Inflammasome	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	18	gene_neuroinflammation	CASP1	CASP1	Inflammasome	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	19	gene_neuroinflammation	IL1B	IL1B	Inflammasome	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	20	gene_neuroinflammation	IL18	IL18	Inflammasome	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	21	gene_neuroinflammation	IL6	IL6	Cytokine signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	22	gene_neuroinflammation	TNF	TNF	Cytokine signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	23	gene_neuroinflammation	IL10	IL10	Cytokine signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	24	gene_neuroinflammation	TGFB1	TGFB1	Cytokine signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	25	gene_neuroinflammation	IL1RN	IL1RN	Cytokine signaling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	26	gene_neuroinflammation	IFNAR1	IFNAR1	Interferon	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	27	gene_neuroinflammation	STAT1	STAT1	Interferon	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	28	gene_neuroinflammation	IRF7	IRF7	Interferon	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	29	gene_neuroinflammation	ISG15	ISG15	Interferon	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	30	gene_neuroinflammation	GFAP	GFAP	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	31	gene_neuroinflammation	VIM	VIM	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	32	gene_neuroinflammation	SERPINA3	SERPINA3	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	33	gene_neuroinflammation	TREM2	TREM2	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	34	gene_neuroinflammation	TYROBP	TYROBP	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	35	gene_neuroinflammation	APOE	APOE	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	36	gene_neuroinflammation	CD68	CD68	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	37	gene_neuroinflammation	GPNMB	GPNMB	Reactive glia	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	38	gene_neuroinflammation	CLDN5	CLDN5	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	39	gene_neuroinflammation	OCLN	OCLN	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	40	gene_neuroinflammation	TJP1	TJP1	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	41	gene_neuroinflammation	ICAM1	ICAM1	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	42	gene_neuroinflammation	VCAM1	VCAM1	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	43	gene_neuroinflammation	SELE	SELE	Vascular inflammation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	44	gene_neuroinflammation	MERTK	MERTK	Phagocytosis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	45	gene_neuroinflammation	AXL	AXL	Phagocytosis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	46	gene_neuroinflammation	LPL	LPL	Phagocytosis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	47	gene_neuroinflammation	ABCA1	ABCA1	Phagocytosis	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	48	gene_neuroinflammation	PTGS1	PTGS1	Prostaglandins	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	49	gene_neuroinflammation	PTGS2	PTGS2	Prostaglandins	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_neuroinflammation	50	gene_neuroinflammation	PTGES	PTGES	Prostaglandins	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	2	gene_epigenetics	DNMT1	DNMT1	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	3	gene_epigenetics	DNMT3A	DNMT3A	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	4	gene_epigenetics	DNMT3B	DNMT3B	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	5	gene_epigenetics	TET1	TET1	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	6	gene_epigenetics	TET2	TET2	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	7	gene_epigenetics	TET3	TET3	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	8	gene_epigenetics	MECP2	MECP2	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	9	gene_epigenetics	MBD1	MBD1	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	10	gene_epigenetics	MBD2	MBD2	DNA methylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	11	gene_epigenetics	HDAC1	HDAC1	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	12	gene_epigenetics	HDAC2	HDAC2	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	13	gene_epigenetics	HDAC3	HDAC3	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	14	gene_epigenetics	HDAC4	HDAC4	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	15	gene_epigenetics	HDAC5	HDAC5	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	16	gene_epigenetics	HDAC6	HDAC6	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	17	gene_epigenetics	HDAC7	HDAC7	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	18	gene_epigenetics	HDAC8	HDAC8	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	19	gene_epigenetics	HDAC9	HDAC9	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	20	gene_epigenetics	HDAC10	HDAC10	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	21	gene_epigenetics	HDAC11	HDAC11	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	22	gene_epigenetics	SIRT1	SIRT1	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	23	gene_epigenetics	SIRT2	SIRT2	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	24	gene_epigenetics	SIRT3	SIRT3	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	25	gene_epigenetics	SIRT4	SIRT4	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	26	gene_epigenetics	SIRT5	SIRT5	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	27	gene_epigenetics	SIRT6	SIRT6	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	28	gene_epigenetics	SIRT7	SIRT7	Histone deacetylation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	29	gene_epigenetics	CREBBP	CREBBP	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	30	gene_epigenetics	EP300	EP300	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	31	gene_epigenetics	KAT2A	KAT2A	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	32	gene_epigenetics	KAT2B	KAT2B	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	33	gene_epigenetics	EZH2	EZH2	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	34	gene_epigenetics	EHMT1	EHMT1	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	35	gene_epigenetics	EHMT2	EHMT2	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	36	gene_epigenetics	SETD1A	SETD1A	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	37	gene_epigenetics	KDM1A	KDM1A	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	38	gene_epigenetics	KDM5B	KDM5B	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	39	gene_epigenetics	KDM6A	KDM6A	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	40	gene_epigenetics	KDM6B	KDM6B	Histone modification	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	41	gene_epigenetics	CHD8	CHD8	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	42	gene_epigenetics	CHD2	CHD2	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	43	gene_epigenetics	SMARCA2	SMARCA2	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	44	gene_epigenetics	SMARCA4	SMARCA4	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	45	gene_epigenetics	ARID1B	ARID1B	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	46	gene_epigenetics	CTCF	CTCF	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	47	gene_epigenetics	RAD21	RAD21	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	48	gene_epigenetics	SMC1A	SMC1A	Chromatin remodeling	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	49	gene_epigenetics	CREB1	CREB1	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	50	gene_epigenetics	NPAS4	NPAS4	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	51	gene_epigenetics	EGR1	EGR1	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	52	gene_epigenetics	FOS	FOS	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	53	gene_epigenetics	JUN	JUN	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	54	gene_epigenetics	REST	REST	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_epigenetics	55	gene_epigenetics	RCOR1	RCOR1	Activity-dependent regulation	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	2	gene_bioenergetics	PPARGC1A	PPARGC1A	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	3	gene_bioenergetics	TFAM	TFAM	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	4	gene_bioenergetics	ATP5F1A	ATP5F1A	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	5	gene_bioenergetics	NDUFS1	NDUFS1	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	6	gene_bioenergetics	COX4I1	COX4I1	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	7	gene_bioenergetics	SLC2A1	SLC2A1	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	8	gene_bioenergetics	SLC16A1	SLC16A1	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	9	gene_bioenergetics	SLC16A7	SLC16A7	Energy metabolism	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	10	gene_bioenergetics	AQP4	AQP4	Neurovascular support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	11	gene_bioenergetics	PDGFRB	PDGFRB	Neurovascular support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	12	gene_bioenergetics	KCNJ8	KCNJ8	Neurovascular support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_bioenergetics	13	gene_bioenergetics	ABCC9	ABCC9	Neurovascular support	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	2	gene_RNA_proteostasis	TARDBP	TARDBP	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	3	gene_RNA_proteostasis	STMN2	STMN2	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	4	gene_RNA_proteostasis	UNC13A	UNC13A	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	5	gene_RNA_proteostasis	FUS	FUS	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	6	gene_RNA_proteostasis	HNRNPA1	HNRNPA1	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	7	gene_RNA_proteostasis	HNRNPA2B1	HNRNPA2B1	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	8	gene_RNA_proteostasis	TIA1	TIA1	RNA processing	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	9	gene_RNA_proteostasis	HSPA1A	HSPA1A	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	10	gene_RNA_proteostasis	HSPA8	HSPA8	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	11	gene_RNA_proteostasis	HSP90AA1	HSP90AA1	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	12	gene_RNA_proteostasis	DNAJB1	DNAJB1	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	13	gene_RNA_proteostasis	VCP	VCP	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	14	gene_RNA_proteostasis	SQSTM1	SQSTM1	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	15	gene_RNA_proteostasis	G3BP1	G3BP1	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_RNA_proteostasis	16	gene_RNA_proteostasis	G3BP2	G3BP2	Stress granules and clearance	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_specialized_neurons	2	gene_specialized_neurons	FEZF2	FEZF2	VEN and projection-neuron associated markers; not specific	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_specialized_neurons	3	gene_specialized_neurons	GABRQ	GABRQ	VEN and projection-neuron associated markers; not specific	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_specialized_neurons	4	gene_specialized_neurons	ADRA1A	ADRA1A	VEN and projection-neuron associated markers; not specific	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+gene_specialized_neurons	5	gene_specialized_neurons	POU3F1	POU3F1	VEN and projection-neuron associated markers; not specific	Adult regional mRNA expression	AHBA / abagen	https://github.com/rmarkello/abagen	pending
+cell_types	2	cell_types	IT	IT	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	3	cell_types	ET	ET	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	4	cell_types	CT	CT	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	5	cell_types	NP	NP	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	6	cell_types	L2/3	L2/3	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	7	cell_types	L4	L4	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	8	cell_types	L5	L5	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	9	cell_types	L6	L6	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	10	cell_types	L6b	L6b	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	11	cell_types	glutamatergic	glutamatergic	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	12	cell_types	subcortical	subcortical	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	13	cell_types	projection	projection	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	14	cell_types	neurons	neurons	Excitatory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	15	cell_types	PVALB	PVALB	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	16	cell_types	SST	SST	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	17	cell_types	VIP	VIP	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	18	cell_types	LAMP5	LAMP5	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	19	cell_types	SNCG	SNCG	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	20	cell_types	striatal	striatal	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	21	cell_types	D1	D1	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	22	cell_types	MSN	MSN	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	23	cell_types	D2	D2	Inhibitory neurons	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	24	cell_types	Astrocytes	Astrocytes	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	25	cell_types	Oligodendrocytes	Oligodendrocytes	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	26	cell_types	OPCs	OPCs	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	27	cell_types	Microglia	Microglia	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	28	cell_types	Ependymal cells	Ependymal cells	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	29	cell_types	Bergmann glia	Bergmann glia	Glia	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	30	cell_types	Endothelial cells	Endothelial cells	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	31	cell_types	Pericytes	Pericytes	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	32	cell_types	Vascular smooth muscle	Vascular smooth muscle	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	33	cell_types	Fibroblasts	Fibroblasts	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	34	cell_types	Macrophages	Macrophages	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	35	cell_types	Other immune cells	Other immune cells	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	36	cell_types	Choroid plexus cells	Choroid plexus cells	Vascular and other	Direct regional proportions / deconvolution / marker expression separately	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	37	cell_types	All official superclusters, clusters and subclusters	All official superclusters, clusters and subclusters	All classes	Donor-aware coverage and compositional QC	Allen Brain Cell Atlas	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	38	cell_types	Von Economo neurons	Von Economo neurons	Frontocingulate specialized projection neurons	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	39	cell_types	Fork cells	Fork cells	Specialized frontoinsular projection neurons	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	40	cell_types	Betz cells	Betz cells	Large motor projection neurons	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	41	cell_types	L5 ET	L5 ET	Long-range extratelencephalic projections	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	42	cell_types	L2/3 IT	L2/3 IT	Corticocortical projections	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	43	cell_types	Disease-associated microglia	Disease-associated microglia	Disease-associated immune state	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+cell_types	44	cell_types	Reactive astrocytes	Reactive astrocytes	Disease-associated glial state	Regional abundance if supported; otherwise marker signature	Allen Brain Cell Atlas / disease snRNA-seq	https://alleninstitute.github.io/abc_atlas_access/	pending
+developmental_expression	2	developmental_expression	GRN | Prenatal expression	GRN	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	3	developmental_expression	MAPT | Prenatal expression	MAPT	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	4	developmental_expression	C9orf72 | Prenatal expression	C9orf72	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	5	developmental_expression	BDNF | Prenatal expression	BDNF	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	6	developmental_expression	ROBO1 | Prenatal expression	ROBO1	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	7	developmental_expression	DCDC2 | Prenatal expression	DCDC2	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	8	developmental_expression	CHD8 | Prenatal expression	CHD8	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	9	developmental_expression	SARM1 | Prenatal expression	SARM1	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	10	developmental_expression	NMNAT2 | Prenatal expression	NMNAT2	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	11	developmental_expression	FEZF2 | Prenatal expression	FEZF2	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	12	developmental_expression	GABRQ | Prenatal expression	GABRQ	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	13	developmental_expression	TREM2 | Prenatal expression	TREM2	Prenatal expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	14	developmental_expression	GRN | Infancy expression	GRN	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	15	developmental_expression	MAPT | Infancy expression	MAPT	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	16	developmental_expression	C9orf72 | Infancy expression	C9orf72	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	17	developmental_expression	BDNF | Infancy expression	BDNF	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	18	developmental_expression	ROBO1 | Infancy expression	ROBO1	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	19	developmental_expression	DCDC2 | Infancy expression	DCDC2	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	20	developmental_expression	CHD8 | Infancy expression	CHD8	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	21	developmental_expression	SARM1 | Infancy expression	SARM1	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	22	developmental_expression	NMNAT2 | Infancy expression	NMNAT2	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	23	developmental_expression	FEZF2 | Infancy expression	FEZF2	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	24	developmental_expression	GABRQ | Infancy expression	GABRQ	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	25	developmental_expression	TREM2 | Infancy expression	TREM2	Infancy expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	26	developmental_expression	GRN | Childhood expression	GRN	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	27	developmental_expression	MAPT | Childhood expression	MAPT	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	28	developmental_expression	C9orf72 | Childhood expression	C9orf72	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	29	developmental_expression	BDNF | Childhood expression	BDNF	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	30	developmental_expression	ROBO1 | Childhood expression	ROBO1	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	31	developmental_expression	DCDC2 | Childhood expression	DCDC2	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	32	developmental_expression	CHD8 | Childhood expression	CHD8	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	33	developmental_expression	SARM1 | Childhood expression	SARM1	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	34	developmental_expression	NMNAT2 | Childhood expression	NMNAT2	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	35	developmental_expression	FEZF2 | Childhood expression	FEZF2	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	36	developmental_expression	GABRQ | Childhood expression	GABRQ	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	37	developmental_expression	TREM2 | Childhood expression	TREM2	Childhood expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	38	developmental_expression	GRN | Adolescent expression	GRN	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	39	developmental_expression	MAPT | Adolescent expression	MAPT	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	40	developmental_expression	C9orf72 | Adolescent expression	C9orf72	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	41	developmental_expression	BDNF | Adolescent expression	BDNF	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	42	developmental_expression	ROBO1 | Adolescent expression	ROBO1	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	43	developmental_expression	DCDC2 | Adolescent expression	DCDC2	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	44	developmental_expression	CHD8 | Adolescent expression	CHD8	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	45	developmental_expression	SARM1 | Adolescent expression	SARM1	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	46	developmental_expression	NMNAT2 | Adolescent expression	NMNAT2	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	47	developmental_expression	FEZF2 | Adolescent expression	FEZF2	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	48	developmental_expression	GABRQ | Adolescent expression	GABRQ	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	49	developmental_expression	TREM2 | Adolescent expression	TREM2	Adolescent expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	50	developmental_expression	GRN | Adult expression	GRN	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	51	developmental_expression	MAPT | Adult expression	MAPT	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	52	developmental_expression	C9orf72 | Adult expression	C9orf72	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	53	developmental_expression	BDNF | Adult expression	BDNF	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	54	developmental_expression	ROBO1 | Adult expression	ROBO1	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	55	developmental_expression	DCDC2 | Adult expression	DCDC2	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	56	developmental_expression	CHD8 | Adult expression	CHD8	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	57	developmental_expression	SARM1 | Adult expression	SARM1	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	58	developmental_expression	NMNAT2 | Adult expression	NMNAT2	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	59	developmental_expression	FEZF2 | Adult expression	FEZF2	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	60	developmental_expression	GABRQ | Adult expression	GABRQ	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	61	developmental_expression	TREM2 | Adult expression	TREM2	Adult expression	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	62	developmental_expression	GRN | Peak expression age	GRN	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	63	developmental_expression	MAPT | Peak expression age	MAPT	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	64	developmental_expression	C9orf72 | Peak expression age	C9orf72	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	65	developmental_expression	BDNF | Peak expression age	BDNF	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	66	developmental_expression	ROBO1 | Peak expression age	ROBO1	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	67	developmental_expression	DCDC2 | Peak expression age	DCDC2	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	68	developmental_expression	CHD8 | Peak expression age	CHD8	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	69	developmental_expression	SARM1 | Peak expression age	SARM1	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	70	developmental_expression	NMNAT2 | Peak expression age	NMNAT2	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	71	developmental_expression	FEZF2 | Peak expression age	FEZF2	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	72	developmental_expression	GABRQ | Peak expression age	GABRQ	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	73	developmental_expression	TREM2 | Peak expression age	TREM2	Peak expression age	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	74	developmental_expression	GRN | Postnatal slope	GRN	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	75	developmental_expression	MAPT | Postnatal slope	MAPT	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	76	developmental_expression	C9orf72 | Postnatal slope	C9orf72	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	77	developmental_expression	BDNF | Postnatal slope	BDNF	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	78	developmental_expression	ROBO1 | Postnatal slope	ROBO1	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	79	developmental_expression	DCDC2 | Postnatal slope	DCDC2	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	80	developmental_expression	CHD8 | Postnatal slope	CHD8	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	81	developmental_expression	SARM1 | Postnatal slope	SARM1	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	82	developmental_expression	NMNAT2 | Postnatal slope	NMNAT2	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	83	developmental_expression	FEZF2 | Postnatal slope	FEZF2	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	84	developmental_expression	GABRQ | Postnatal slope	GABRQ	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	85	developmental_expression	TREM2 | Postnatal slope	TREM2	Postnatal slope	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	86	developmental_expression	GRN | Prenatal/postnatal contrast	GRN	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	87	developmental_expression	MAPT | Prenatal/postnatal contrast	MAPT	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	88	developmental_expression	C9orf72 | Prenatal/postnatal contrast	C9orf72	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	89	developmental_expression	BDNF | Prenatal/postnatal contrast	BDNF	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	90	developmental_expression	ROBO1 | Prenatal/postnatal contrast	ROBO1	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	91	developmental_expression	DCDC2 | Prenatal/postnatal contrast	DCDC2	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	92	developmental_expression	CHD8 | Prenatal/postnatal contrast	CHD8	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	93	developmental_expression	SARM1 | Prenatal/postnatal contrast	SARM1	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	94	developmental_expression	NMNAT2 | Prenatal/postnatal contrast	NMNAT2	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	95	developmental_expression	FEZF2 | Prenatal/postnatal contrast	FEZF2	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	96	developmental_expression	GABRQ | Prenatal/postnatal contrast	GABRQ	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	97	developmental_expression	TREM2 | Prenatal/postnatal contrast	TREM2	Prenatal/postnatal contrast	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	98	developmental_expression	GRN | Temporal variability	GRN	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	99	developmental_expression	MAPT | Temporal variability	MAPT	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	100	developmental_expression	C9orf72 | Temporal variability	C9orf72	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	101	developmental_expression	BDNF | Temporal variability	BDNF	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	102	developmental_expression	ROBO1 | Temporal variability	ROBO1	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	103	developmental_expression	DCDC2 | Temporal variability	DCDC2	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	104	developmental_expression	CHD8 | Temporal variability	CHD8	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	105	developmental_expression	SARM1 | Temporal variability	SARM1	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	106	developmental_expression	NMNAT2 | Temporal variability	NMNAT2	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	107	developmental_expression	FEZF2 | Temporal variability	FEZF2	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	108	developmental_expression	GABRQ | Temporal variability	GABRQ	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_expression	109	developmental_expression	TREM2 | Temporal variability	TREM2	Temporal variability	Regional RNA expression or fitted trajectory	BrainSpan	https://www.brainspan.org/	pending
+developmental_anatomy	2	developmental_anatomy	Cortical thickness by age	Cortical thickness by age	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	3	developmental_anatomy	Surface area by age	Surface area by age	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	4	developmental_anatomy	Cortical thinning rate	Cortical thinning rate	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	5	developmental_anatomy	Peak thickness age	Peak thickness age	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	6	developmental_anatomy	Surface area growth rate	Surface area growth rate	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	7	developmental_anatomy	Myelin-sensitive contrast by age	Myelin-sensitive contrast by age	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	8	developmental_anatomy	Myelination rate	Myelination rate	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+developmental_anatomy	9	developmental_anatomy	Maturation timing	Maturation timing	Regional anatomical maturation	Age-stratified MRI / fitted trajectory	Brain charts / developmental MRI	https://brainchart.io/	pending
+pathway_signatures	2	pathway_signatures	Neurogenesis	Neurogenesis	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	3	pathway_signatures	Neuronal migration	Neuronal migration	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	4	pathway_signatures	Axon guidance	Axon guidance	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	5	pathway_signatures	Synaptogenesis	Synaptogenesis	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	6	pathway_signatures	Synaptic pruning	Synaptic pruning	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	7	pathway_signatures	Myelination	Myelination	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	8	pathway_signatures	Gliogenesis	Gliogenesis	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	9	pathway_signatures	Autophagy	Autophagy	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	10	pathway_signatures	Lysosomal clearance	Lysosomal clearance	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	11	pathway_signatures	Oxidative stress response	Oxidative stress response	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	12	pathway_signatures	Mitochondrial respiration	Mitochondrial respiration	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	13	pathway_signatures	Complement activation	Complement activation	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	14	pathway_signatures	Homeostatic plasticity	Homeostatic plasticity	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	15	pathway_signatures	Axon degeneration	Axon degeneration	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	16	pathway_signatures	Chromatin remodeling	Chromatin remodeling	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	17	pathway_signatures	DNA repair	DNA repair	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	18	pathway_signatures	Protein folding	Protein folding	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	19	pathway_signatures	RNA splicing	RNA splicing	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+pathway_signatures	20	pathway_signatures	Extracellular matrix organization	Extracellular matrix organization	Regional expression of curated pathway genes	Gene-set score	GO / AHBA	https://geneontology.org/	pending
+epigenomic_measurements	2	epigenomic_measurements	H3K27ac	H3K27ac	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	3	epigenomic_measurements	H3K4me3	H3K4me3	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	4	epigenomic_measurements	H3K27me3	H3K27me3	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	5	epigenomic_measurements	5mC	5mC	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	6	epigenomic_measurements	5hmC	5hmC	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	7	epigenomic_measurements	ATAC accessibility	ATAC accessibility	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+epigenomic_measurements	8	epigenomic_measurements	DNA methylation age	DNA methylation age	Chromatin or methylation state	Direct epigenomic assay / derived age	PsychENCODE / ENCODE	https://www.psychencode.org/	pending
+cytoarchitecture	2	cytoarchitecture	Layer I thickness	Layer I thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	3	cytoarchitecture	Layer II thickness	Layer II thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	4	cytoarchitecture	Layer III thickness	Layer III thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	5	cytoarchitecture	Layer IV thickness	Layer IV thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	6	cytoarchitecture	Layer V thickness	Layer V thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	7	cytoarchitecture	Layer VI thickness	Layer VI thickness	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	8	cytoarchitecture	Neuronal density	Neuronal density	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	9	cytoarchitecture	Glial density	Glial density	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	10	cytoarchitecture	Soma size	Soma size	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	11	cytoarchitecture	Dendritic length	Dendritic length	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	12	cytoarchitecture	Dendritic branching	Dendritic branching	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	13	cytoarchitecture	Spine density	Spine density	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cytoarchitecture	14	cytoarchitecture	Axonal diameter	Axonal diameter	Cellular and laminar architecture	Histology / morphology	BigBrain / NeuroMorpho	https://bigbrainproject.org/	pending
+cognitive_maps	2	cognitive_maps	Language	Language	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	3	cognitive_maps	Working memory	Working memory	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	4	cognitive_maps	Episodic memory	Episodic memory	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	5	cognitive_maps	Inhibition	Inhibition	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	6	cognitive_maps	Attention	Attention	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	7	cognitive_maps	Social cognition	Social cognition	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	8	cognitive_maps	Semantic processing	Semantic processing	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	9	cognitive_maps	Executive control	Executive control	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	10	cognitive_maps	Emotion recognition	Emotion recognition	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+cognitive_maps	11	cognitive_maps	Motor control	Motor control	Meta-analytic task association	Meta-analysis map	Neurosynth / NeuroQuery	https://neurosynth.org/	pending
+neurochemical_extension	2	neurochemical_extension	VAChT | Hansen	VAChT	Vesicular transport	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	3	neurochemical_extension	alpha4beta2 | Hansen	alpha4beta2	Nicotinic signaling	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	4	neurochemical_extension	M1 | Hansen	M1	Muscarinic signaling	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	5	neurochemical_extension	D1 | Hansen	D1	Dopaminergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	6	neurochemical_extension	D2/D3 | Hansen	D2/D3	Dopaminergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	7	neurochemical_extension	DAT | Hansen	DAT	Reuptake	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	8	neurochemical_extension	5-HT1A | Hansen	5-HT1A	Serotonergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	9	neurochemical_extension	5-HT1B | Hansen	5-HT1B	Serotonergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	10	neurochemical_extension	5-HT2A | Hansen	5-HT2A	Serotonergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	11	neurochemical_extension	5-HT4 | Hansen	5-HT4	Serotonergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	12	neurochemical_extension	5-HT6 | Hansen	5-HT6	Binding selectivity caveat	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	13	neurochemical_extension	SERT | Hansen	SERT	Reuptake	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	14	neurochemical_extension	NET | Hansen	NET	Reuptake	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	15	neurochemical_extension	GABA-A benzodiazepine sites | Hansen	GABA-A benzodiazepine sites	Inhibitory modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	16	neurochemical_extension	GABA-A alpha5-enriched binding | Hansen	GABA-A alpha5-enriched binding	Inhibitory modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	17	neurochemical_extension	mGluR5 | Hansen	mGluR5	Glutamatergic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	18	neurochemical_extension	NMDA-associated binding | Hansen	NMDA-associated binding	Target specificity caveat	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	19	neurochemical_extension	CB1 | Hansen	CB1	Presynaptic modulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	20	neurochemical_extension	mu receptor | Hansen	mu receptor	Opioid signaling	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	21	neurochemical_extension	kappa receptor | Hansen	kappa receptor	Opioid signaling	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+neurochemical_extension	22	neurochemical_extension	H3 | Hansen	H3	Neuromodulation	Independent PET reference or aggregate	Hansen receptor atlas	https://github.com/netneurolab/hansen_receptors	pending
+molecular_extension	2	molecular_extension	Regional protein abundance	Regional protein abundance	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	3	molecular_extension	Regional tau protein abundance	Regional tau protein abundance	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	4	molecular_extension	Regional TDP-43 protein abundance	Regional TDP-43 protein abundance	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	5	molecular_extension	Regional progranulin protein abundance	Regional progranulin protein abundance	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	6	molecular_extension	Regional BDNF protein abundance	Regional BDNF protein abundance	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	7	molecular_extension	STMN2 cryptic exon inclusion	STMN2 cryptic exon inclusion	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
+molecular_extension	8	molecular_extension	UNC13A cryptic exon inclusion	UNC13A cryptic exon inclusion	Protein abundance or disease-related RNA processing	Proteomics / RNA sequencing	Human Protein Atlas / FTD transcriptomics	https://www.proteinatlas.org/	pending
