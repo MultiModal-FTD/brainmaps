@@ -43,6 +43,49 @@ def extract_zhang():
 
     ids = pd.Index(range(1,args.atlas+1),name="region_id")
 
+    crosswalk = pd.read_csv(
+        root / f"harmonization/atlas{args.atlas}/schaefer_crosswalk.tsv",
+        sep="\t"
+    )
+
+    assert len(crosswalk) == n
+    assert crosswalk.source_7N.is_unique
+    assert crosswalk.target_17N.is_unique
+    assert crosswalk.source_overlap.min() >= 0.95
+    assert crosswalk.target_overlap.min() >= 0.95
+
+    import nibabel as nib
+
+    annot = Path.home() / "nnt-data/atl-schaefer2018/fsaverage5"
+    names7 = []
+
+    for hemi in ["L","R"]:
+        f = annot / (
+            f"atl-Schaefer2018_space-fsaverage5_hemi-{hemi}"
+            f"_desc-{n}Parcels7Networks_deterministic.annot"
+        )
+
+        _, _, names = nib.freesurfer.read_annot(str(f))
+
+        names7.extend([
+            name.decode() for name in names
+            if name.decode().startswith("7Networks_")
+        ])
+
+    assert len(names7) == n
+    assert len(set(names7)) == n
+
+    mapping = dict(zip(
+        crosswalk.source_7N,
+        crosswalk.target_17N
+    ))
+
+    lookup7 = {
+        norm(name):mapping[i]
+        for i,name in enumerate(names7,1)
+    }
+
+
     maps = {}
     donor_maps = {}
     qc_maps = {}
@@ -51,7 +94,7 @@ def extract_zhang():
 
     for f in sorted(source.rglob("*.csv")):
         if not re.search(
-            rf"(?<![0-9]){n}_17(?:Net)?", f.name
+            rf"(?<![0-9]){n}_(?:7|17)(?:Net)?", f.name
         ):
             continue
 
@@ -60,8 +103,15 @@ def extract_zhang():
         try:
             x = pd.read_csv(f)
 
+            active_lookup = (
+                lookup7 if re.search(
+                    rf"{n}_7Net",f.name
+                ) else lookup
+            )
+
             parcel_cols = [
-                c for c in x.columns if norm(c) in lookup
+                c for c in x.columns
+                if norm(c) in active_lookup
             ]
 
             if len(parcel_cols) != n:
@@ -72,7 +122,7 @@ def extract_zhang():
                 })
                 continue
 
-            parcel_ids = [lookup[norm(c)] for c in parcel_cols]
+            parcel_ids = [active_lookup[norm(c)] for c in parcel_cols]
             assert len(set(parcel_ids)) == n
 
             extra = [c for c in x.columns if c not in parcel_cols]
@@ -188,7 +238,7 @@ def extract_zhang():
         "files_requiring_review":sum(
             r["status"]!="EXTRACTED" for r in inventory
         ),
-        "parcel_matching":"explicit Schaefer17N labels",
+        "parcel_matching":"explicit labels and validated 7N-to-17N crosswalk",
         "subcortical_imputation":False
     }
 
