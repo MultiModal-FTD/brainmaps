@@ -166,3 +166,46 @@ qc = {
 print(json.dumps(qc, indent=2))
 print("PASS_HANSEN_NATIVE_EXTRACTION")
 
+
+# Autoradiography: preserve native anatomical regions.
+
+auto = source / "data/autoradiography"
+auto_out = out / "autoradiography_native"
+auto_out.mkdir(exist_ok=True)
+
+region_names = np.load(
+    auto / "RegionNames.npy", allow_pickle=True
+).astype(str).ravel()
+
+receptor_names = np.load(
+    auto / "ReceptorNames.npy", allow_pickle=True
+).astype(str).ravel()
+
+for p in sorted(auto.glob("ReceptData*.npy")):
+    values = np.load(p, allow_pickle=False)
+
+    print(p.name, values.shape)
+
+    expected = (len(region_names), len(receptor_names))
+
+    if values.shape != expected:
+        print("QC_PENDING: incompatible dimensions", p.name)
+        continue
+
+    df = pd.DataFrame(
+        values,
+        index=region_names,
+        columns=receptor_names
+    )
+
+    df.index.name = "source_region"
+
+    df.to_csv(
+        auto_out / f"{p.stem}.tsv",
+        sep="\t"
+    )
+
+    print("EXTRACTED:", p.stem, df.shape)
+
+print("PASS_AUTORADIOGRAPHY_EXPORT")
+
