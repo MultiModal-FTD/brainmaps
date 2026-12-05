@@ -1,6 +1,193 @@
 """Spatial harmonization and quality control."""
 
 
+# INTEGRATED_CORE_ATLAS
+def assemble_core_atlas():
+    import argparse
+    import json
+    from pathlib import Path
+
+    import numpy as np
+    import pandas as pd
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--assemble-core", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", required=True, type=int)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas
+    c = n - 16
+
+    out = root / "integration" / f"atlas{n}_core"
+    out.mkdir(parents=True, exist_ok=True)
+
+    tx = root / "transcriptomics" / f"atlas{n}"
+    hz = root / "harmonization" / f"atlas{n}"
+
+    sources = [
+        ("AHBA", "gene_expression",
+         tx / "all_genes.tsv.gz"),
+
+        ("GO_Reactome", "pathway_expression",
+         tx / "pathway_maps/pathway_expression_maps.tsv.gz"),
+
+        ("FTD_catalogue", "gene_category_signature",
+         tx / "gene_category_signatures/category_signatures.tsv"),
+
+        ("Hansen", "neurochemical",
+         hz / "hansen_annotations.tsv")
+    ]
+
+    if n == 116:
+        sources.append(
+            ("Neurosynth", "cognitive",
+             hz / "cognitive_annotations.tsv")
+        )
+
+    frames = []
+    registry = []
+    inventory = []
+
+    for source, category, path in sources:
+
+        if not path.is_file():
+            raise FileNotFoundError(path)
+
+        frame = pd.read_csv(
+            path, sep="\t", index_col="region_id"
+        )
+
+        frame.index = frame.index.astype(int)
+
+        assert frame.index.is_unique
+        assert set(frame.index) == set(range(1, n+1))
+        assert frame.columns.is_unique
+
+        frame = frame.reindex(range(1, n+1))
+        frame = frame.apply(pd.to_numeric, errors="raise")
+
+        assert not np.isinf(frame.to_numpy()).any()
+
+        original_names = list(frame.columns)
+
+        frame.columns = [
+            f"{source}::{name}"
+            for name in original_names
+        ]
+
+        for original, annotation in zip(
+            original_names, frame.columns
+        ):
+            values = frame[annotation]
+            cortex = values.iloc[:c]
+            subcortex = values.iloc[c:]
+
+            registry.append({
+                "annotation_id": annotation,
+                "annotation_label": original,
+                "source": source,
+                "biological_category": category,
+                "source_file": str(path.relative_to(root)),
+                "finite_regions": int(values.notna().sum()),
+                "cortical_coverage": float(cortex.notna().mean()),
+                "subcortical_coverage": float(
+                    subcortex.notna().mean()
+                ),
+                "constant_cortex": bool(
+                    cortex.dropna().nunique() <= 1
+                ),
+                "constant_subcortex": bool(
+                    subcortex.dropna().nunique() <= 1
+                ),
+                "integration_status": "CORE_PROVISIONAL"
+            })
+
+        frames.append(frame)
+
+        inventory.append({
+            "source": source,
+            "category": category,
+            "n_annotations": frame.shape[1]
+        })
+
+    matrix = pd.concat(frames, axis=1)
+    matrix.index.name = "region_id"
+
+    assert matrix.columns.is_unique
+    assert matrix.shape[0] == n
+
+    dictionary = pd.DataFrame(registry)
+
+    assert dictionary.annotation_id.tolist() == list(
+        matrix.columns
+    )
+
+    matrix.to_csv(
+        out / "biological_annotations.tsv.gz",
+        sep="\t", compression="gzip"
+    )
+
+    dictionary.to_csv(
+        out / "annotation_dictionary.tsv",
+        sep="\t", index=False
+    )
+
+    pd.DataFrame(inventory).to_csv(
+        out / "source_inventory.tsv",
+        sep="\t", index=False
+    )
+
+    coverage = pd.DataFrame({
+        "region_id": matrix.index,
+        "finite_annotations": matrix.notna().sum(axis=1),
+        "missing_annotations": matrix.isna().sum(axis=1)
+    })
+
+    coverage.to_csv(
+        out / "regional_coverage.tsv",
+        sep="\t", index=False
+    )
+
+    report = {
+        "status": "PASS_CORE_INTEGRATION_PROVISIONAL",
+        "atlas": n,
+        "n_regions": n,
+        "n_annotations": matrix.shape[1],
+        "n_sources": len(sources),
+        "all_missing_annotations": int(
+            matrix.isna().all(axis=0).sum()
+        ),
+        "missing_values_preserved": True,
+        "sources": inventory,
+        "excluded_pending_qc": [
+            "surface_neuromaps",
+            "volumetric_neuromaps",
+            "brainspan",
+            "allen_cell_types",
+            "autoradiography",
+            "extended_histology",
+            "direct_epigenomics"
+        ]
+    }
+
+    (out / "integration_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys as _integration_sys
+    if "--assemble-core" in _integration_sys.argv:
+        assemble_core_atlas()
+        raise SystemExit(0)
+
+
+
+
 # HANSEN_COGNITIVE_HARMONIZATION
 def harmonize_hansen_cognitive():
     import argparse
