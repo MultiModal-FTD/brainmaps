@@ -1,3 +1,293 @@
+
+
+# EXPANDED_SURFACE_EXTRACTION
+def extract_surface_annotations():
+    import argparse
+    import json
+    import re
+    from collections import defaultdict
+    from pathlib import Path
+
+    import numpy as np
+    import pandas as pd
+    import nibabel as nib
+
+    from netneurotools import datasets
+    from neuromaps import transforms
+    from neuromaps.images import dlabel_to_gifti, annot_to_gifti
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--surface", action="store_true")
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", required=True, type=int)
+    args = parser.parse_args()
+
+    root = Path(args.root)
+    n = args.atlas
+    c = n - 16
+
+    out = root / "multiscale" / f"atlas{n}_surface"
+    out.mkdir(parents=True, exist_ok=True)
+
+    meta = pd.read_csv(
+        Path(args.base) / "atlases/custom" /
+        f"atlas_schaefer{c}-17N_TianS1-16_merged" /
+        "atlas_metadata.csv"
+    )
+
+    def normalize(x):
+        return re.sub(
+            r"[^a-z0-9]", "", str(x).lower()
+        )
+
+    id_col = next(
+        k for k in ["roi", "node_index", "region_id", "id"]
+        if k in meta.columns
+    )
+
+    target = {
+        normalize(row.label): int(row[id_col])
+        for _, row in meta.iterrows()
+        if int(row[id_col]) <= c
+    }
+
+    assert len(target) == c
+
+    key = f"{c}Parcels17Networks"
+    cache = Path.home() / "nnt-data"
+
+    parcellations = {}
+
+    def get_parcellation(space, density):
+        pair = (space, density)
+
+        if pair in parcellations:
+            return parcellations[pair]
+
+        if pair == ("fsLR", "32k"):
+            atlas = datasets.fetch_schaefer2018(
+                "fslr32k", data_dir=str(cache),
+                verbose=0
+            )
+            parc = dlabel_to_gifti(atlas[key])
+
+        elif space == "fsaverage":
+            version = {
+                "10k": "fsaverage5",
+                "41k": "fsaverage6",
+                "164k": "fsaverage"
+            }[density]
+
+            atlas = datasets.fetch_schaefer2018(
+                version, data_dir=str(cache),
+                verbose=0
+            )
+
+            parc = annot_to_gifti(tuple(atlas[key]))
+
+        else:
+            raise ValueError(f"Unsupported atlas: {pair}")
+
+        parcellations[pair] = parc
+        return parc
+
+    pattern = re.compile(
+        r"source-(.+?)_desc-(.+?)_space-(.+?)"
+        r"_den-(.+?)_hemi-([LR])_.*\.gii$"
+    )
+
+    groups = defaultdict(dict)
+
+    for path in sorted(
+        (root / "sources/neuromaps").rglob("*.func.gii")
+    ):
+        match = pattern.match(path.name)
+
+        if match:
+            source, desc, space, density, hemi = match.groups()
+            groups[(source, desc, space, density)][hemi] = path
+
+    maps = {}
+    coverage = {}
+    registry = []
+
+    for (source, desc, space, density), files in groups.items():
+
+        annotation = f"{source}_{desc}_{space}_{density}"
+
+        vector = np.full(n, np.nan)
+        fraction = np.full(n, np.nan)
+
+        row = {
+            "annotation": annotation,
+            "source": source,
+            "descriptor": desc,
+            "source_space": space,
+            "source_density": density,
+            "hemispheres": "".join(sorted(files)),
+            "source_files": ";".join(
+                str(v) for v in files.values()
+            )
+        }
+
+        try:
+            target_space = space
+            target_density = density
+            transformation = "native"
+
+            if space.lower() == "fslr" and density != "32k":
+                target_space = "fsLR"
+                target_density = "32k"
+                transformation = f"fsLR-{density}_to_32k"
+
+            elif space.lower() == "civet":
+                target_space = "fsLR"
+                target_density = "32k"
+                transformation = f"CIVET-{density}_to_fsLR32k"
+
+            parc = get_parcellation(
+                target_space, target_density
+            )
+
+            mapped_ids = set()
+
+            for hemi, path in files.items():
+
+                data = nib.load(str(path))
+
+                if transformation != "native":
+                    transform = (
+                        transforms.civet_to_fslr
+                        if space.lower() == "civet"
+                        else transforms.fslr_to_fslr
+                    )
+
+                    data = transform(
+                        str(path),
+                        target_density="32k",
+                        hemi=hemi
+                    )
+
+                    if isinstance(data, (tuple, list)):
+                        assert len(data) == 1
+                        data = data[0]
+
+                if isinstance(data, (str, Path)):
+                    data = nib.load(str(data))
+
+                par = parc[0 if hemi == "L" else 1]
+
+                if isinstance(par, (str, Path)):
+                    par = nib.load(str(par))
+
+                values = np.asarray(
+                    data.agg_data()
+                ).squeeze().astype(float)
+
+                labels = np.asarray(
+                    par.agg_data()
+                ).squeeze().astype(int)
+
+                assert values.ndim == labels.ndim == 1
+                assert values.shape == labels.shape
+
+                names = {
+                    int(item.key): item.label
+                    for item in par.labeltable.labels
+                }
+
+                for label in np.unique(labels):
+                    if label == 0:
+                        continue
+
+                    name = normalize(names[label])
+
+                    if name not in target:
+                        raise ValueError(
+                            f"Unmatched parcel label: {names[label]}"
+                        )
+
+                    region = target[name]
+
+                    assert region not in mapped_ids
+                    mapped_ids.add(region)
+
+                    parcel_values = values[labels == label]
+                    valid = np.isfinite(parcel_values)
+
+                    fraction[region-1] = valid.mean()
+
+                    if valid.any():
+                        vector[region-1] = (
+                            parcel_values[valid].mean()
+                        )
+
+            assert len(mapped_ids) == c * len(files) // 2
+            assert np.isnan(vector[c:]).all()
+
+            maps[annotation] = vector
+            coverage[annotation] = fraction
+
+            row.update({
+                "status": "EXTRACTED_QC_PENDING",
+                "transformation": transformation,
+                "finite_parcels": int(np.isfinite(vector).sum()),
+                "error": ""
+            })
+
+        except Exception as e:
+            row.update({
+                "status": "FAILED",
+                "finite_parcels": 0,
+                "error": repr(e)
+            })
+
+        registry.append(row)
+        print(annotation, row["status"], row.get("error", ""))
+
+    index = pd.Index(range(1, n+1), name="region_id")
+
+    pd.DataFrame(maps, index=index).to_csv(
+        out / "annotations.tsv", sep="\t"
+    )
+
+    pd.DataFrame(coverage, index=index).to_csv(
+        out / "finite_vertex_coverage.tsv", sep="\t"
+    )
+
+    pd.DataFrame(registry).to_csv(
+        out / "annotation_registry.tsv",
+        sep="\t", index=False
+    )
+
+    report = {
+        "status": "SURFACE_EXTRACTION_QC_PENDING",
+        "atlas": n,
+        "candidate_representations": len(groups),
+        "extracted_representations": len(maps),
+        "failed_representations": len(groups)-len(maps),
+        "subcortical_values": "not available",
+        "aggregation": "finite vertex mean"
+    }
+
+    (out / "extraction_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+
+    print(json.dumps(report, indent=2))
+
+    if not maps:
+        raise RuntimeError("No surface annotations extracted")
+
+
+if __name__ == "__main__":
+    import sys as _surface_sys
+    if "--surface" in _surface_sys.argv:
+        extract_surface_annotations()
+        raise SystemExit(0)
+
+
 #!/usr/bin/env python3
 
 
