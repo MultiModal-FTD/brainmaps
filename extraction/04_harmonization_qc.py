@@ -1,6 +1,151 @@
 """Spatial harmonization and quality control."""
 
 
+# EXTRACTION_FREEZE_V1
+def extraction_freeze_v1():
+    import argparse
+    import json
+    from pathlib import Path
+    import pandas as pd
+    import numpy as np
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--freeze-v1", action="store_true")
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--atlas", type=int, required=True)
+    a = parser.parse_args()
+
+    root = Path(a.root)
+    n = a.atlas
+    core = root / f"integration/atlas{n}_core"
+    out = root / f"integration/atlas{n}_freeze_v1"
+    out.mkdir(parents=True, exist_ok=True)
+
+    index = pd.Index(range(1, n+1), name="region_id")
+
+    sources = {
+        "core": core / "biological_annotations.tsv.gz",
+        "surface": root / f"multiscale/atlas{n}_surface/annotations.tsv",
+        "volumetric": root / f"multiscale/atlas{n}_volumetric/annotations.tsv",
+        "bigbrain": root / f"multiscale/atlas{n}_bigbrain/annotations.tsv",
+        "laminar": root / f"multiscale/atlas{n}_laminar/annotations.tsv",
+        "pak": root / f"cellular_molecular/atlas{n}_pak/annotations.tsv",
+        "mitobrain": root / f"cellular_molecular/atlas{n}_mitobrain/annotations.tsv",
+        "zhang": root / f"cellular_molecular/atlas{n}_zhang/cellular_annotations.tsv.gz",
+    }
+
+    matrices = []
+    inventory = []
+    registry = []
+
+    for source, path in sources.items():
+        try:
+            if not path.is_file():
+                raise FileNotFoundError(str(path))
+
+            x = pd.read_csv(path, sep="\\t", index_col=0)
+            x.index = pd.to_numeric(x.index, errors="raise")
+            assert x.index.is_unique
+            assert set(x.index).issubset(set(index))
+            if source == "core":
+                assert set(x.index) == set(index)
+
+            x = x.apply(pd.to_numeric, errors="raise")
+            x = x.reindex(index)
+            x = x.replace([np.inf, -np.inf], np.nan)
+
+            if source != "core":
+                x.columns = [f"{source}::{c}" for c in x.columns]
+
+            assert x.columns.is_unique
+            x = x.loc[:, x.notna().any(axis=0)]
+
+            for c in x.columns:
+                v = x[c]
+                registry.append({
+                    "annotation": c,
+                    "source": source,
+                    "source_file": str(path),
+                    "finite_regions": int(v.notna().sum()),
+                    "finite_cortical": int(v.iloc[:n-16].notna().sum()),
+                    "finite_subcortical": int(v.iloc[n-16:].notna().sum()),
+                    "constant": bool(v.nunique() <= 1),
+                    "status": "PROVISIONAL_QC_PENDING"
+                })
+
+            matrices.append(x)
+            inventory.append({
+                "source": source,
+                "status": "INCLUDED_PROVISIONAL",
+                "annotations": x.shape[1]
+            })
+
+        except Exception as e:
+            if source == "core":
+                raise
+            inventory.append({
+                "source": source,
+                "status": "DEFERRED",
+                "reason": str(e)
+            })
+
+    result = pd.concat(matrices, axis=1)
+    assert result.columns.is_unique
+    assert result.shape[0] == n
+
+    result.to_csv(
+        out / "biological_annotations.tsv.gz",
+        sep="\\t", compression="gzip"
+    )
+
+    pd.DataFrame(registry).to_csv(
+        out / "annotation_dictionary.tsv",
+        sep="\\t", index=False
+    )
+
+    pd.DataFrame(inventory).to_csv(
+        out / "source_inventory.tsv",
+        sep="\\t", index=False
+    )
+
+    result.notna().sum(axis=1).rename(
+        "available_annotations"
+    ).to_csv(out / "regional_coverage.tsv", sep="\\t")
+
+    report = {
+        "status": "PASS_EXTRACTION_FREEZE_V1_PROVISIONAL",
+        "atlas": n,
+        "regions": n,
+        "annotations": result.shape[1],
+        "missing_values_preserved": True,
+        "sources": inventory,
+        "scientific_validation": "pending",
+        "native_anatomy_retained_separately": [
+            "BrainSpan", "Allen", "HPA", "autoradiography"
+        ],
+        "remaining_work": [
+            "Source-specific spatial masks and templates",
+            "Four unavailable MEG representations",
+            "Native anatomy harmonization",
+            "Direct epigenomics",
+            "Approved catalogue coverage audit",
+            "Zhang Atlas416 repair"
+        ]
+    }
+
+    (out / "integration_qc.json").write_text(
+        json.dumps(report, indent=2)
+    )
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__" and "--freeze-v1" in __import__("sys").argv:
+    extraction_freeze_v1()
+    raise SystemExit(0)
+
+
+
+
 # PARALLEL_SOURCE_READINESS
 def audit_source_readiness():
     import argparse
