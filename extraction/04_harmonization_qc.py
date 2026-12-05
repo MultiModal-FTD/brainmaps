@@ -276,6 +276,7 @@ def extraction_freeze_v1():
         "laminar": root / f"multiscale/atlas{n}_laminar/annotations.tsv",
         "pak": root / f"cellular_molecular/atlas{n}_pak/annotations.tsv",
         "mitobrain": root / f"cellular_molecular/atlas{n}_mitobrain/annotations.tsv",
+        "developmental_mri": root / f"multiscale/atlas{n}_developmental_mri/annotations.tsv",
         "zhang": root / f"cellular_molecular/atlas{n}_zhang/cellular_annotations.tsv.gz",
     }
 
