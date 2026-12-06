@@ -1,5 +1,192 @@
 
 
+# GENOME_WIDE_HISTONE_EXTRACTION
+
+def extract_genome_wide_histones():
+    import argparse
+    import json
+    import gzip
+    import numpy as np
+    import pandas as pd
+    from pathlib import Path
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--histone-extended", action="store_true")
+    ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--index", type=int, required=True)
+    args = ap.parse_args()
+
+    root = args.root
+    ref = root / "sources/epigenomics/reference"
+    source = root / "sources/epigenomics/roadmap"
+
+    genes = pd.read_csv(
+        ref / "gene_coordinates_grch37.tsv",
+        sep="\t"
+    )
+
+    assert len(genes) == 57783
+    assert genes.gene_id.is_unique
+
+    tracks = sorted(source.rglob("*.broadPeak.gz"))
+    assert len(tracks) == 21, len(tracks)
+
+    track = tracks[args.index]
+    sample, mark = track.name.split(".broadPeak")[0].split("-", 1)
+
+    out = (
+        root / "cellular_molecular"
+        / "genome_wide_epigenomics/histone"
+    )
+    out.mkdir(parents=True, exist_ok=True)
+
+    peaks = pd.read_csv(
+        track, sep="\t", header=None,
+        compression="gzip"
+    )
+
+    assert peaks.shape[1] == 9
+
+    peaks.columns = [
+        "chrom", "start", "end", "name",
+        "score", "strand", "signal",
+        "pvalue", "qvalue"
+    ]
+
+    assert (peaks.start >= 0).all()
+    assert (peaks.end > peaks.start).all()
+    assert np.isfinite(peaks.signal).all()
+    assert (peaks.signal >= 0).all()
+
+    genes = genes.copy()
+    genes["epigenome_id"] = sample
+    genes["histone_mark"] = mark
+
+    chrom_col = next(
+        c for c in ["chrom", "chromosome", "chr"]
+        if c in genes.columns
+    )
+
+    for label, start_col, end_col in [
+        ("promoter", "promoter_start", "promoter_end"),
+        ("gene_body", "gene_start", "gene_end")
+    ]:
+        coverage = np.zeros(len(genes))
+        count = np.zeros(len(genes), dtype=int)
+        signal = np.full(len(genes), np.nan)
+
+        for chrom, g in genes.groupby(chrom_col):
+            chrom = str(chrom)
+            if not chrom.startswith("chr"):
+                chrom = "chr" + chrom
+
+            q = peaks.loc[
+                peaks.chrom == chrom
+            ].sort_values("start")
+
+            if q.empty:
+                continue
+
+            ps = q.start.to_numpy()
+            pe = q.end.to_numpy()
+            pv = q.signal.to_numpy()
+
+            max_end = np.maximum.accumulate(pe)
+
+            for idx, a, b in zip(
+                g.index, g[start_col], g[end_col]
+            ):
+                lo = np.searchsorted(
+                    max_end, a, side="right"
+                )
+                hi = np.searchsorted(
+                    ps, b, side="left"
+                )
+
+                if hi <= lo:
+                    continue
+
+                s = np.maximum(ps[lo:hi], a)
+                e = np.minimum(pe[lo:hi], b)
+                w = np.maximum(e-s, 0)
+                valid = w > 0
+
+                if not valid.any():
+                    continue
+
+                count[idx] = int(valid.sum())
+
+                signal[idx] = np.average(
+                    pv[lo:hi][valid],
+                    weights=w[valid]
+                )
+
+                intervals = sorted(
+                    zip(s[valid], e[valid])
+                )
+
+                left, right = intervals[0]
+                covered = 0
+
+                for x, y in intervals[1:]:
+                    if x <= right:
+                        right = max(right, y)
+                    else:
+                        covered += right-left
+                        left, right = x, y
+
+                covered += right-left
+                coverage[idx] = covered / (b-a)
+
+        genes[label+"_peak_coverage"] = coverage
+        genes[label+"_peak_count"] = count
+        genes[label+"_peak_signal"] = signal
+
+        assert np.all((coverage >= 0) & (coverage <= 1))
+
+    name = f"{sample}_{mark}"
+    dest = out / f"{name}.tsv.gz"
+    tmp = out / f"{name}.tmp.tsv.gz"
+
+    genes.to_csv(
+        tmp, sep="\t", index=False,
+        compression="gzip"
+    )
+    tmp.replace(dest)
+
+    qc = {
+        "status": "PASS_HISTONE_GENE_EXTRACTION",
+        "source": str(track),
+        "assembly": "GRCh37",
+        "epigenome_id": sample,
+        "histone_mark": mark,
+        "n_genes": len(genes),
+        "n_peaks": len(peaks),
+        "n_promoter_overlap": int(
+            (genes.promoter_peak_count > 0).sum()
+        ),
+        "n_gene_body_overlap": int(
+            (genes.gene_body_peak_count > 0).sum()
+        )
+    }
+
+    assert qc["n_promoter_overlap"] > 0
+    assert qc["n_gene_body_overlap"] > 0
+
+    (out / f"{name}.json").write_text(
+        json.dumps(qc, indent=2)
+    )
+
+    print(json.dumps(qc, indent=2), flush=True)
+
+
+if __name__ == "__main__" and "--histone-extended" in __import__("sys").argv:
+    extract_genome_wide_histones()
+    raise SystemExit(0)
+
+
+
+
 # GENOME_WIDE_EPIGENOMIC_EXTRACTION
 
 def extract_genome_wide_epigenomics():
