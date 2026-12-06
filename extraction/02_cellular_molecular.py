@@ -146,7 +146,8 @@ def extract_genome_wide_epigenomics():
     for label in ("promoter", "gene_body"):
         values = df[label+"_mean"].dropna()
         assert np.isfinite(values).all()
-        assert (values >= 0).all()
+        if df.measurement.iloc[0] != "hydroxymethylation_signal":
+            assert (values >= 0).all()
 
         if "fractional_methylation" in df.measurement.iloc[0]:
             assert (values <= 1.000001).all()
@@ -165,7 +166,10 @@ def extract_genome_wide_epigenomics():
         ),
         "promoter_definition": "gene-boundary TSS +/- 2000 bp",
         "missing_values": "NaN; no zero imputation",
-        "signal_mean": "covered bases only"
+        "signal_mean": "covered bases only",
+        "signed_signal": bool(
+            df.measurement.iloc[0] == "hydroxymethylation_signal"
+        )
     }
 
     assert qc["n_promoter_measured"] > 0
