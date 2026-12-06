@@ -1,5 +1,204 @@
 
 
+# GENOME_WIDE_EPIGENOMIC_EXTRACTION
+
+def extract_genome_wide_epigenomics():
+    import argparse
+    import os
+    import re
+    import json
+    import gzip
+    import numpy as np
+    import pandas as pd
+    import pyBigWig
+    from pathlib import Path
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--genome-wide-epigenomics",
+                    action="store_true")
+    ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--assay",
+                    choices=["atac", "methylation"],
+                    required=True)
+    ap.add_argument("--index", type=int, required=True)
+    args = ap.parse_args()
+
+    source = args.root / "sources/epigenomics"
+
+    genes = pd.read_csv(
+        source / "reference/gene_coordinates_grch37.tsv",
+        sep="\t"
+    )
+
+    assert len(genes) == 57783
+    assert genes.gene_id.is_unique
+
+    if args.assay == "atac":
+        tracks = sorted(
+            p for p in source.rglob("GSM*.bw")
+            if re.match(
+                r"GSM\d+_\d+_[NG]_[A-Z]+_.*\.bw$",
+                p.name
+            )
+        )
+        assert len(tracks) == 115, len(tracks)
+    else:
+        tracks = sorted(
+            list((source/"methylation").rglob("*.bigwig"))
+            + list((source/"hydroxymethylation").rglob("*.bw"))
+        )
+        assert len(tracks) == 10
+
+    track = tracks[args.index]
+
+    out = (
+        args.root / "cellular_molecular"
+        / "genome_wide_epigenomics" / args.assay
+    )
+    out.mkdir(parents=True, exist_ok=True)
+
+    target = out / (track.stem + ".tsv.gz")
+    qcfile = out / (track.stem + ".json")
+
+    if target.exists() and qcfile.exists():
+        qc = json.loads(qcfile.read_text())
+        if qc.get("status") == "PASS":
+            print("Already completed:", track.name)
+            return
+
+    print("Processing:", track.name, flush=True)
+
+    df = genes.copy()
+    df["source_track"] = track.name
+
+    if args.assay == "atac":
+        m = re.match(
+            r"(GSM\d+)_(\d+)_([NG])_([A-Z]+)_",
+            track.name
+        )
+        df["sample"] = m.group(1)
+        df["donor"] = m.group(2)
+        df["cell_type_code"] = m.group(3)
+        df["region_code"] = m.group(4)
+        df["measurement"] = "ATAC_signal"
+    elif "RRBS" in track.name:
+        df["measurement"] = "RRBS_fractional_methylation"
+    elif "WGBS" in track.name:
+        df["measurement"] = "WGBS_fractional_methylation"
+    else:
+        df["measurement"] = "hydroxymethylation_signal"
+
+    for label in ("promoter", "gene_body"):
+        df[label+"_mean"] = np.nan
+        df[label+"_coverage"] = np.nan
+
+    with pyBigWig.open(str(track)) as bw:
+        chroms = bw.chroms()
+
+        assert chroms["chr1"] == 249250621
+        assert chroms["chr2"] == 243199373
+
+        for i, g in enumerate(genes.itertuples(index=False)):
+            chrom = g.chrom
+
+            if chrom not in chroms:
+                continue
+
+            intervals = {
+                "promoter": (
+                    g.promoter_start, g.promoter_end
+                ),
+                "gene_body": (
+                    g.gene_start, g.gene_end
+                )
+            }
+
+            for label, (start, end) in intervals.items():
+                start = max(0, int(start))
+                end = min(int(end), chroms[chrom])
+
+                if end <= start:
+                    continue
+
+                mean = bw.stats(
+                    chrom, start, end,
+                    type="mean", exact=True
+                )[0]
+
+                coverage = bw.stats(
+                    chrom, start, end,
+                    type="coverage", exact=True
+                )[0]
+
+                df.at[i, label+"_mean"] = (
+                    np.nan if mean is None else mean
+                )
+                df.at[i, label+"_coverage"] = (
+                    0.0 if coverage is None else coverage
+                )
+
+            if (i+1) % 5000 == 0:
+                print(
+                    f"{track.name}: {i+1}/{len(genes)}",
+                    flush=True
+                )
+
+    for label in ("promoter", "gene_body"):
+        values = df[label+"_mean"].dropna()
+        assert np.isfinite(values).all()
+        assert (values >= 0).all()
+
+        if "fractional_methylation" in df.measurement.iloc[0]:
+            assert (values <= 1.000001).all()
+
+    qc = {
+        "status": "PASS",
+        "source_track": str(track),
+        "genome": "GRCh37",
+        "measurement": df.measurement.iloc[0],
+        "n_genes": len(df),
+        "n_promoter_measured": int(
+            df.promoter_mean.notna().sum()
+        ),
+        "n_gene_body_measured": int(
+            df.gene_body_mean.notna().sum()
+        ),
+        "promoter_definition": "gene-boundary TSS +/- 2000 bp",
+        "missing_values": "NaN; no zero imputation",
+        "signal_mean": "covered bases only"
+    }
+
+    assert qc["n_promoter_measured"] > 0
+    assert qc["n_gene_body_measured"] > 0
+
+    tmp = target.with_name(target.name + ".tmp")
+
+    df.to_csv(
+        tmp, sep="\t", index=False,
+        compression="gzip"
+    )
+
+    os.replace(tmp, target)
+
+    qtmp = qcfile.with_suffix(".json.tmp")
+    qtmp.write_text(json.dumps(qc, indent=2))
+    os.replace(qtmp, qcfile)
+
+    print(json.dumps(qc, indent=2))
+    print("PASS_GENOME_WIDE_EPIGENOMICS")
+
+
+if (
+    __name__ == "__main__"
+    and "--genome-wide-epigenomics"
+    in __import__("sys").argv
+):
+    extract_genome_wide_epigenomics()
+    raise SystemExit(0)
+
+
+
+
 # DIRECT_METHYLATION_EXTRACTION
 def extract_methylation():
     import argparse
