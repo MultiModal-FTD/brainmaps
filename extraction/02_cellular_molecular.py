@@ -1,5 +1,171 @@
 
 
+# DONOR_BALANCED_ATAC_AGGREGATION
+
+def aggregate_regional_atac():
+    import argparse
+    import json
+    import numpy as np
+    import pandas as pd
+    from pathlib import Path
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--aggregate-atac",action="store_true")
+    ap.add_argument("--root",type=Path,required=True)
+    args = ap.parse_args()
+
+    root = args.root
+    ref = root/"sources/epigenomics/reference"
+
+    meta = pd.read_csv(
+        ref/"atac_sample_metadata.tsv",sep="\t"
+    )
+
+    genes = pd.read_csv(
+        ref/"gene_coordinates_grch37.tsv",sep="\t"
+    )
+
+    source = (
+        root/"cellular_molecular"
+        /"genome_wide_epigenomics/atac"
+    )
+
+    out = (
+        root/"cellular_molecular"
+        /"genome_wide_epigenomics/atac_regional"
+    )
+    out.mkdir(parents=True,exist_ok=True)
+
+    metrics = [
+        "promoter_mean",
+        "promoter_coverage",
+        "gene_body_mean",
+        "gene_body_coverage"
+    ]
+
+    assert len(meta) == 115
+    assert genes.gene_id.is_unique
+
+    registry = []
+
+    for (region,cell), group in meta.groupby(
+        ["region_code","cell_type_code"]
+    ):
+        tables = []
+
+        for row in group.itertuples(index=False):
+            stem = Path(row.track).stem
+            f = source/(stem+".tsv.gz")
+            qc = source/(stem+".json")
+
+            assert f.exists(), f
+            assert qc.exists(), qc
+            assert json.loads(qc.read_text())["status"] == "PASS"
+
+            d = pd.read_csv(
+                f,sep="\t",
+                usecols=["gene_id"]+metrics
+            )
+
+            assert len(d) == len(genes)
+            assert d.gene_id.is_unique
+            assert set(d.gene_id) == set(genes.gene_id)
+
+            d["donor"] = row.donor_code
+            tables.append(d)
+
+        raw = pd.concat(tables,ignore_index=True)
+
+        donor = raw.groupby(
+            ["gene_id","donor"]
+        )[metrics].mean().reset_index()
+
+        agg = donor.groupby("gene_id")[metrics].agg(
+            ["mean","std","count"]
+        )
+
+        agg.columns = [
+            f"{metric}_{stat}"
+            for metric,stat in agg.columns
+        ]
+
+        agg = agg.reset_index()
+
+        result = genes[
+            ["gene_id","gene_name","gene_type"]
+        ].merge(
+            agg,on="gene_id",
+            how="left",validate="one_to_one"
+        )
+
+        result["region_code"] = region
+        result["cell_type_code"] = cell
+        result["n_source_samples"] = len(group)
+        result["n_source_donors"] = (
+            group.donor_code.nunique()
+        )
+
+        name = f"ATAC_{region}_{cell}"
+
+        dest = out/(name+".tsv.gz")
+        tmp = out/(name+".tmp.tsv.gz")
+
+        result.to_csv(
+            tmp,sep="\t",index=False,
+            compression="gzip"
+        )
+        tmp.replace(dest)
+
+        registry.append({
+            "profile":name,
+            "region":region,
+            "cell_type":cell,
+            "n_genes":len(result),
+            "n_samples":len(group),
+            "n_donors":group.donor_code.nunique(),
+            "n_genes_promoter_multidonor":int(
+                (result.promoter_mean_count>=2).sum()
+            ),
+            "n_genes_body_multidonor":int(
+                (result.gene_body_mean_count>=2).sum()
+            ),
+            "space":"native_anatomical",
+            "file":dest.name
+        })
+
+        print("PASS:",name,flush=True)
+
+    reg = pd.DataFrame(registry)
+
+    reg.to_csv(
+        out/"regional_registry.tsv",
+        sep="\t",index=False
+    )
+
+    qc = {
+        "status":"PASS_REGIONAL_ATAC_AGGREGATION",
+        "n_source_tracks":len(meta),
+        "n_regional_profiles":len(reg),
+        "n_genes":len(genes),
+        "aggregation":"within-donor mean, then equal-weight donor mean",
+        "missing_values":"preserved",
+        "spatial_space":"native anatomical regions"
+    }
+
+    (out/"aggregation_qc.json").write_text(
+        json.dumps(qc,indent=2)
+    )
+
+    print(json.dumps(qc,indent=2))
+
+
+if __name__ == "__main__" and "--aggregate-atac" in __import__("sys").argv:
+    aggregate_regional_atac()
+    raise SystemExit(0)
+
+
+
+
 # GENOME_WIDE_HISTONE_EXTRACTION
 
 def extract_genome_wide_histones():
