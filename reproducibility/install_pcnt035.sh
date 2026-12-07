@@ -3,14 +3,26 @@ set -eo pipefail
 
 source ~/brainmaps_env.sh
 
-module load python/3.11
-
 unset PYTHONPATH
 
-ENV="$BASE/code/envs/brainmaps_pcnt035"
-WHEELS="$ROOT/sources/wheels/pcntoolkit035"
+PY311="${1:-$(command -v python3.11 || true)}"
 
-echo "===== VERIFY WHEELS ====="
+if [ -z "$PY311" ] || [ ! -x "$PY311" ]; then
+    echo "Provide the absolute Python 3.11 executable path."
+    exit 1
+fi
+
+"$PY311" - <<'PY'
+import sys
+
+print(sys.executable)
+print(sys.version)
+
+assert sys.version_info[:2] == (3, 11)
+PY
+
+ENV="$BASE/code/envs/brainmaps_pcnt035_py311"
+WHEELS="$ROOT/sources/wheels/pcntoolkit035"
 
 (
     cd "$WHEELS"
@@ -18,12 +30,7 @@ echo "===== VERIFY WHEELS ====="
     sha256sum -c SHA256SUMS.txt
 )
 
-echo "===== CREATE ENVIRONMENT ====="
-
-python3 --version
-python3 -m venv "$ENV"
-
-echo "===== INSTALL DEPENDENCIES ====="
+"$PY311" -m venv "$ENV"
 
 "$ENV/bin/python" -m pip install \
     --no-index \
@@ -33,23 +40,22 @@ echo "===== INSTALL DEPENDENCIES ====="
 
 "$ENV/bin/python" -m pip check
 
-echo "===== VALIDATE ENVIRONMENT ====="
-
 "$ENV/bin/python" - <<'PY'
+import sys
 import inspect
 from importlib.metadata import version
 from pcntoolkit.normative import predict
 from pcntoolkit.util.utils import create_design_matrix
 
-for p in [
-    "pcntoolkit", "numpy", "scipy",
-    "pandas", "scikit-learn", "bspline"
-]:
-    print(p, version(p))
+assert sys.version_info[:2] == (3, 11)
+assert version("pcntoolkit") == "0.35.0"
 
-print("predict:", inspect.signature(predict))
-print("create_design_matrix:",
-      inspect.signature(create_design_matrix))
+print("Python:", sys.version)
+print("PCNtoolkit:", version("pcntoolkit"))
+print("NumPy:", version("numpy"))
+print("SciPy:", version("scipy"))
+print("Predict:", inspect.signature(predict))
+print("Design:", inspect.signature(create_design_matrix))
 
 print("PASS_PCNT_ENVIRONMENT")
 PY

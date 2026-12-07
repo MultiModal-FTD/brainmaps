@@ -1,0 +1,49 @@
+CORTICAL SURFACE AREA HARMONIZATION
+
+Source parcellation:
+Destrieux, 148 cortical regions.
+
+Target parcellations:
+Schaefer 100 and Schaefer 400, 17-network definitions.
+The 16 Tian subcortical regions are not assigned cortical
+surface-area estimates.
+
+Reference space:
+fsaverage5 / fsaverage 10k, 10,242 vertices per hemisphere.
+
+Weighting:
+Reference midthickness vertex-area measurements.
+
+Redistribution operator:
+The weight from source parcel i to target parcel j is
+the summed reference vertex area of their intersection
+divided by the total reference area of source parcel i.
+
+Target surface area is calculated as the sum of source
+surface-area estimates multiplied by their respective
+redistribution weights.
+
+Weights are not renormalized to compensate for unmapped
+cortical area.
+
+Numerical quality control:
+Atlas116: 530 source-target overlap pairs.
+Atlas416: 1060 source-target overlap pairs.
+Reference cortical area coverage: approximately 99.9865%
+at both resolutions.
+
+Implementation:
+reproducibility/build_surfacearea_crosswalk.sh
+
+Validation status:
+Numerical crosswalk QC passed.
+Normative phenotype-to-parcel correspondence pending.
+Surface registration correspondence requires final review.
+
+Limitations:
+The transformation assumes that regional surface area
+can be redistributed according to reference-template
+area proportions. It does not reconstruct individual
+surface geometry or directly fitted Schaefer normative
+models. Native predictive centiles cannot be combined
+without modelling interregional covariance.
