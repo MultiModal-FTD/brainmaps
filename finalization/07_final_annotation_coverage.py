@@ -16,9 +16,10 @@ approved = pd.read_csv(
 assert len(approved) == 606
 
 def norm(s):
-    return re.sub(
-        r"[^a-z0-9]", "", str(s).lower()
-    )
+    s = str(s).strip()
+    if s.startswith("AHBA::"):
+        s = s.split("::", 1)[1]
+    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 index = defaultdict(set)
 

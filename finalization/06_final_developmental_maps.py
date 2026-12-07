@@ -24,8 +24,8 @@ for n in [116,416]:
     )
 
     assert len(x) == (n-16)*342
-    assert np.isfinite(x["median_area"]).all()
-    assert (x["median_area"] > 0).all()
+    assert np.isfinite(x["surfacearea_estimate"]).all()
+    assert (x["surfacearea_estimate"] > 0).all()
 
     records.append({
         "annotation": "surface_area_trajectories",

@@ -35,11 +35,67 @@ for n in [116,416]:
     x.index = x.index.astype(str)
     t.target_label = t.target_label.astype(str)
 
-    # Never assume that identical row counts imply
-    # identical anatomical parcel ordering.
-    assert set(t.target_label).issubset(set(x.index)), (
-        "Explicit parcel-label crosswalk required", n
+    # Explicit Schaefer anatomical identifiers.
+    base = Path(os.environ["BASE"])
+    labels = (
+        base / "atlases/schaefer/schaefer_2018"
+        / f"Schaefer2018_{n-16}Parcels_17Networks_order.txt"
     )
+
+    mapping = {}
+
+    for line in labels.read_text().splitlines():
+        fields = line.split()
+        if len(fields) >= 2 and fields[0].isdigit():
+            mapping[fields[1]] = fields[0]
+
+    assert len(mapping) == n-16, (
+        "Unexpected Schaefer label file", labels
+    )
+
+    assert len(set(mapping.values())) == n-16
+    assert set(mapping.values()) == {
+        str(i) for i in range(1, n-15)
+    }
+
+    def normalize(label):
+        return str(label).strip().removeprefix("17Networks_")
+
+    normalized = {
+        normalize(k): v for k, v in mapping.items()
+    }
+
+    assert len(normalized) == n-16
+
+    t["parcel_name"] = t.target_label
+    t["target_label"] = t.parcel_name.map(
+        lambda v: normalized.get(normalize(v))
+    )
+
+    assert t.target_label.notna().all(), (
+        "Unmatched anatomical labels",
+        t.loc[t.target_label.isna(),
+              "parcel_name"].unique().tolist()
+    )
+
+    assert set(x.index) == {
+        str(i) for i in range(1, n+1)
+    }
+
+    assert t.target_label.nunique() == n-16
+
+    crosswalk = t[
+        ["parcel_name", "target_label"]
+    ].drop_duplicates()
+
+    assert len(crosswalk) == n-16
+
+    crosswalk.to_csv(
+        new/"surfacearea_parcel_crosswalk.tsv",
+        sep=chr(9), index=False
+    )
+
+    print("PASS_EXPLICIT_LABEL_MAPPING", n)
 
     features = {}
     registry = []
@@ -50,7 +106,7 @@ for n in [116,416]:
             assert a.index.is_unique
 
             for measure in [
-                "median_area",
+                "surfacearea_estimate",
                 "growth_rate",
                 "relative_growth_rate"
             ]:
