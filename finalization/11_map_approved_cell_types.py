@@ -114,3 +114,98 @@ s.to_csv(
 print(s.to_string(index=False))
 print("\n", s.status.value_counts().to_string())
 print("\nPASS_CELLULAR_MAPPING_GENERATION")
+
+# Extend coverage with existing Zhang spatial annotations.
+zrecords = []
+
+patterns = {
+    "PVALB": r"pvalb",
+    "SST": r"(^|[^a-z])sst([^a-z]|$)",
+    "VIP": r"(^|[^a-z])vip([^a-z]|$)",
+    "LAMP5": r"lamp5",
+    "SNCG": r"sncg",
+    "Astrocytes": r"astro",
+    "Oligodendrocytes": r"oligodendrocyte",
+    "OPCs": r"opc|oligodendrocyte precursor",
+    "Microglia": r"microglia",
+    "Endothelial cells": r"endothelial",
+    "Pericytes": r"pericyte",
+    "glutamatergic": r"excitatory|glutamatergic",
+}
+
+for atlas in [116, 416]:
+
+    p = (
+        root / "cellular_molecular"
+        / f"atlas{atlas}_zhang"
+        / "annotation_registry.tsv"
+    )
+
+    z = pd.read_csv(p, sep="\t")
+
+    for label, pattern in patterns.items():
+
+        mask = z.astype(str).apply(
+            lambda c: c.str.contains(
+                pattern, case=False, regex=True, na=False
+            )
+        ).any(axis=1)
+
+        for _, row in z[mask].iterrows():
+
+            zrecords.append({
+                "approved_target": label,
+                "source": "Zhang",
+                "atlas": atlas,
+                "measurement": "expression-derived cellular profile",
+                "mapping_status": "CANDIDATE_REVIEW",
+                "source_record": row.to_json()
+            })
+
+zz = pd.DataFrame(zrecords)
+
+assert not zz.empty, "No Zhang candidates recovered"
+
+zz.to_csv(
+    out / "approved_zhang_cellular_mapping.tsv",
+    sep="\t", index=False
+)
+
+s["n_zhang_candidates"] = (
+    s.approved_target.map(
+        zz.groupby("approved_target").size()
+    ).fillna(0).astype(int)
+)
+
+s["combined_status"] = "UNRESOLVED"
+
+s.loc[
+    s.n_taxonomy_matches.gt(0),
+    "combined_status"
+] = "ALLEN_CANDIDATE"
+
+s.loc[
+    s.n_zhang_candidates.gt(0),
+    "combined_status"
+] = "ZHANG_CANDIDATE"
+
+s.loc[
+    s.n_taxonomy_matches.gt(0)
+    & s.n_zhang_candidates.gt(0),
+    "combined_status"
+] = "BOTH_SOURCES"
+
+s = s.merge(
+    a[["Annotation label", "Full target / feature"]],
+    left_on="approved_target",
+    right_on="Annotation label",
+    how="left"
+).drop(columns="Annotation label")
+
+s.to_csv(
+    out / "approved_cellular_coverage.tsv",
+    sep="\t", index=False
+)
+
+print(s.to_string(index=False))
+print(s.combined_status.value_counts())
