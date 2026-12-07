@@ -1,0 +1,55 @@
+GENOME-WIDE EPIGENOMIC ANNOTATIONS
+
+Reference:
+GENCODE v19, GRCh37.
+57,783 annotated genes.
+Zero-based, half-open genomic intervals.
+
+Genomic features:
+Gene body and strand-aware transcription start site.
+Promoter defined as TSS +/- 2,000 bp.
+
+ATAC-seq:
+115 normalized chromatin accessibility tracks.
+Promoter and gene-body mean signal and coverage.
+28 regional cell-type-specific aggregate profiles.
+Five donors represented across the dataset.
+Within-donor aggregation followed by equal-weight
+between-donor aggregation.
+25 multidonor and three single-donor profiles.
+
+Histone modifications:
+21 Roadmap Epigenomics broadPeak tracks.
+Seven anatomical regions and three histone marks:
+H3K27ac, H3K4me3 and H3K27me3.
+Promoter and gene-body peak coverage, peak counts,
+and overlap-weighted peak signal.
+Genomic assembly provenance requires final verification.
+
+DNA methylation:
+Eight fractional methylation tracks.
+RRBS and WGBS measurements retained separately.
+
+Hydroxymethylation:
+Two signed hydroxymethylation signal tracks.
+Negative measurements retained.
+Not interpreted as fractional methylation.
+
+Missingness:
+Unobserved continuous signal retained as missing.
+Absence of overlapping histone peaks represented
+by zero peak coverage and zero peak count.
+
+Spatial interpretation:
+Genomic and native anatomical annotations are not
+automatically interpreted as Schaefer parcel maps.
+
+Quality control:
+File integrity, gene identifier uniqueness,
+measurement ranges, missingness, anatomical metadata,
+genomic assembly and source-specific interpretation.
+
+Epigenetic age:
+Not estimated from gene-level methylation averages.
+Requires compatible CpG-resolved measurements and
+published clock coefficients and preprocessing.

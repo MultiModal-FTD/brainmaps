@@ -1,0 +1,46 @@
+DEVELOPMENTAL CORTICAL SURFACE AREA
+
+Source:
+PCN Braincharts, 40K, 66-site normative model release.
+
+Native parcellation:
+148 Destrieux cortical regions.
+Two additional hemispheric surface-area phenotypes
+retained separately.
+
+Normative model:
+Pretrained warped Bayesian linear regression.
+
+Planned prediction grid:
+Age 5-90 years, 0.5-year increments.
+Female and male trajectories separately.
+Restricted to the supported source-model age range.
+
+Primary outputs:
+1. Age-specific normative surface area.
+2. Annual absolute surface-area change.
+3. Annual relative surface-area change.
+4. Maximum growth rate.
+5. Age of maximum growth.
+6. Maximum contraction rate.
+7. Age of maximum contraction.
+8. Age of peak surface area, when identifiable.
+
+Spatial harmonization:
+Reference-area fractional redistribution from
+Destrieux to Schaefer100 and Schaefer400.
+
+Subcortical regions:
+Not applicable; no imputation.
+
+Uncertainty:
+Native predictive distributions retained separately.
+No direct redistribution of predictive centiles.
+
+Limitations:
+Cross-sectional normative trajectories do not
+directly measure within-individual longitudinal change.
+
+Validation:
+Original prediction procedure must be reproduced
+before batch extraction.
